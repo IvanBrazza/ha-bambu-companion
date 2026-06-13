@@ -7,62 +7,342 @@
  */
 const VERSION = "0.0.1";
 
-// ── Translation maps (ha-bambulab raw values → human-readable DE) ─────────────
+// ── i18n ──────────────────────────────────────────────────────────────────────
 
-const PLATE_LABELS = {
-    "cool_plate":             "Cool Plate (PLA)",
-    "engineering_plate":      "Engineering Plate (PETG/ABS)",
-    "high_temp_plate":        "High-Temp Plate (ABS/ASA)",
-    "textured_plate":         "Strukturierte Platte (PEI)",
-    "textured_pei_plate":     "Strukturierte PEI-Platte",
-    "smooth_plate":           "Glatte Platte (PEI)",
-    "smooth_pei_plate":       "Glatte PEI-Platte",
-    "hot_plate":              "Bambu Cool Plate",
-    "bambu_cool_plate":       "Bambu Cool Plate",
-    "bambu_smooth_pla_plate": "Smooth PLA Plate",
-    "bambu_engineering_plate":"Engineering Plate",
-    "supertack_plate":        "SuperTack Plate",
+const STRINGS = {
+    en: {
+        select_printer_hint: "Please select a printer in the card settings.",
+
+        // shared editor labels
+        editor_printer: "Printer *",
+        editor_printer_name: "Printer name (shown in the card)",
+        editor_printer_name_placeholder: "Bambu printer",
+        editor_currency: "Currency symbol",
+        editor_max_entries: "Number of entries (0 = show all)",
+        editor_max_height: "Maximum height in px (0 = unlimited)",
+
+        // overview card – diagnostic
+        diag_status_not_found: "{name} – print_status not found",
+        diag_looking_for: "Looking for:",
+        diag_map_keys: "<b>{n} keys in entity map:</b><br>{rows}",
+        diag_map_empty: "<b>Entity map empty</b> – serial \"{serial}\" not found in any entity_id",
+        diag_bc_entities: "<b>{n} bambu_companion entities for this device:</b><br>{rows}",
+        diag_bc_entities_none: "<b>No bambu_companion entities for device_id={did}</b>",
+        diag_device_not_found: "<b>Device with serial \"{serial}\" not found in device registry</b>",
+        diag_candidates: "<b>{n} entities with serial in entity_id:</b><br>{rows}",
+        diag_candidates_none: "<b>No entity with \"{serial}\" in entity_id</b>",
+        diag_next_steps: "<b>Next steps:</b><br>1. HA → Settings → Devices & services → Bambu Companion → check entities<br>2. Enable disabled entities<br>3. Restart HA if entities are missing<br>4. Search HA log for \"bambu_companion\"",
+        diag_log_serial: "Serial: {serial} | device_id: {did} | entityMap: [{keys}]",
+        diag_log_bc: "bc entities: [{eids}]",
+        diag_log_candidates: "Candidates: {list}",
+        diag_log_none: "none",
+        diag_log_header: "[BambuCompanion] Sensor '{eid}' not in hass.states.",
+
+        // overview card – sections
+        section_prints: "Prints",
+        section_consumption: "Total consumption",
+        section_this_month: "This month",
+        section_last_print: "Last print",
+        tile_total: "Total",
+        tile_successful: "Successful",
+        tile_failed: "Failed",
+        tile_print_time: "Print time",
+        tile_filament: "Filament",
+        tile_energy: "Energy",
+        tile_prints: "Prints",
+        tile_cost: "Cost",
+        tile_duration: "Duration",
+        tile_total_cost: "Total cost",
+
+        // maintenance card
+        maint_header: "Upcoming maintenance",
+        maint_due_suffix: "({n} due)",
+        maint_toggle_warnings: "⚠️ Warnings only",
+        maint_toggle_all: "📋 All ({n})",
+        maint_empty_all: "No maintenance tasks found",
+        maint_empty_warnings: "✅ No maintenance due",
+        maint_footer: "{n} tasks ({warn} due)",
+        maint_btn_done: "✅ Done",
+        maint_btn_reset_tooltip: "Reset maintenance task",
+        maint_sub_due: "reached {cur} (interval: {itv})",
+        maint_sub_progress: "{cur} / {itv}",
+        maint_unit_prints: "prints",
+        maint_confirm_title: "⚠️ Reset maintenance task?",
+        maint_confirm_msg: "Really reset \"{name}\" to 0? This action cannot be undone.",
+        maint_confirm_yes: "🔄 Reset",
+        maint_confirm_no: "❌ Cancel",
+        maint_reset_error: "BambuCompanion: error during reset:",
+
+        // history card
+        history_header: "Print history",
+        history_col_name: "Name / date",
+        history_col_duration: "Duration",
+        history_col_filament: "Filament",
+        history_col_energy: "Energy",
+        history_col_cost: "Cost",
+        history_empty: "No prints recorded yet",
+        history_row_success: "✅ Successful",
+        history_row_failed: "❌ Failed",
+        history_slide_preview: "\u{1F5BC}️ Print preview",
+        history_slide_camera: "\u{1F4F7} Camera snapshot",
+        modal_title_success: "Successful print",
+        modal_title_failed: "Failed print",
+        modal_badge_success: "✅ Successful",
+        modal_badge_failed: "❌ Failed",
+        modal_finished_at: "Finished:",
+        modal_section_filament: "🧵 Filament",
+        modal_section_nozzle_bed: "🔧 Nozzle & bed",
+        modal_section_job: "Print details",
+        modal_section_laser: "🔆 Job details",
+        modal_section_cut: "✂️ Job details",
+        modal_section_energy: "⚡ Energy & cost",
+        modal_filaments_count: "Filaments ({n})",
+        modal_material: "Material",
+        modal_type: "Type",
+        modal_color: "Colour",
+        modal_source: "Source",
+        modal_usage: "Used",
+        modal_material_cost: "Material cost",
+        modal_nozzle: "Nozzle",
+        modal_nozzle_temp: "Nozzle temp.",
+        modal_bed_type: "Bed type",
+        modal_bed_temp: "Bed temp.",
+        modal_plate: "Plate",
+        modal_duration: "Duration",
+        modal_layers: "Layers",
+        modal_layers_laser: "Passes",
+        modal_started: "Started",
+        modal_finished: "Finished",
+        modal_energy: "Energy",
+        modal_energy_cost: "Energy cost",
+        modal_total: "Total",
+        tray_external_spool: "External (spool)",
+        tray_external: "External",
+        tray_slot: "Slot {n}",
+
+        // plate / bed / nozzle labels (raw value → display)
+        plate_cool_plate: "Cool Plate (PLA)",
+        plate_engineering_plate: "Engineering Plate (PETG/ABS)",
+        plate_high_temp_plate: "High-Temp Plate (ABS/ASA)",
+        plate_textured_plate: "Textured Plate (PEI)",
+        plate_textured_pei_plate: "Textured PEI Plate",
+        plate_smooth_plate: "Smooth Plate (PEI)",
+        plate_smooth_pei_plate: "Smooth PEI Plate",
+        plate_hot_plate: "Bambu Cool Plate",
+        plate_bambu_cool_plate: "Bambu Cool Plate",
+        plate_bambu_smooth_pla_plate: "Smooth PLA Plate",
+        plate_bambu_engineering_plate: "Engineering Plate",
+        plate_supertack_plate: "SuperTack Plate",
+        bed_textured_plate: "Textured Plate (PEI)",
+        bed_smooth_plate: "Smooth Plate (PEI)",
+        bed_hot_plate: "Smooth PEI Plate / High-Temp",
+        bed_high_temp_plate: "High-Temp Plate",
+        bed_cool_plate: "Cool Plate",
+        bed_eng_plate: "Engineering Plate",
+        bed_engineering_plate: "Engineering Plate",
+        bed_bambu_cool_plate: "Bambu Cool Plate",
+        bed_bambu_smooth_pla_plate: "Smooth PLA Plate",
+        bed_bambu_engineering_plate: "Engineering Plate",
+        bed_supertack_plate: "SuperTack Plate",
+        bed_textured_pei_plate: "Textured PEI Plate",
+        bed_smooth_pei_plate: "Smooth PEI Plate",
+        nozzle_hardened_steel: "Hardened steel",
+        nozzle_stainless_steel: "Stainless steel",
+        nozzle_brass: "Brass",
+        nozzle_tungsten_carbide: "Tungsten carbide",
+        nozzle_high_flow_hardened_steel: "High-flow hardened steel",
+        nozzle_high_flow_stainless_steel: "High-flow stainless steel",
+        nozzle_high_flow_tungsten_carbide: "High-flow tungsten carbide",
+        nozzle_unknown: "Unknown",
+
+        // card picker
+        card_overview_name: "Bambu Companion – Overview",
+        card_overview_desc: "Print statistics (counters, costs, energy) for a Bambu printer",
+        card_maintenance_name: "Bambu Companion – Maintenance",
+        card_maintenance_desc: "Maintenance status of all tasks with reset buttons",
+        card_history_name: "Bambu Companion – Print history",
+        card_history_desc: "Table of the most recent prints with duration, filament and cost",
+    },
+    de: {
+        select_printer_hint: "Bitte einen Drucker in den Karteneinstellungen auswählen.",
+
+        editor_printer: "Drucker *",
+        editor_printer_name: "Druckername (Anzeige in der Karte)",
+        editor_printer_name_placeholder: "Bambu Drucker",
+        editor_currency: "Währungssymbol",
+        editor_max_entries: "Anzahl Einträge (0 = alle anzeigen)",
+        editor_max_height: "Maximale Höhe in px (0 = unbegrenzt)",
+
+        diag_status_not_found: "{name} – print_status nicht gefunden",
+        diag_looking_for: "Gesucht:",
+        diag_map_keys: "<b>{n} Keys in Entity-Map:</b><br>{rows}",
+        diag_map_empty: "<b>Entity-Map leer</b> – Serial \"{serial}\" nirgends in entity_id gefunden",
+        diag_bc_entities: "<b>{n} bambu_companion-Entities für dieses Gerät:</b><br>{rows}",
+        diag_bc_entities_none: "<b>Keine bambu_companion-Entities für device_id={did}</b>",
+        diag_device_not_found: "<b>Gerät mit Serial \"{serial}\" nicht im device-registry gefunden</b>",
+        diag_candidates: "<b>{n} Entities mit Serial im entity_id:</b><br>{rows}",
+        diag_candidates_none: "<b>Keine Entität mit \"{serial}\" im entity_id</b>",
+        diag_next_steps: "<b>Nächste Schritte:</b><br>1. HA → Einstellungen → Geräte & Dienste → Bambu Companion → Entitäten prüfen<br>2. Deaktivierte Entitäten aktivieren<br>3. HA neu starten falls Entities fehlen<br>4. HA-Log nach \"bambu_companion\" durchsuchen",
+        diag_log_serial: "Serial: {serial} | device_id: {did} | entityMap: [{keys}]",
+        diag_log_bc: "bc entities: [{eids}]",
+        diag_log_candidates: "Kandidaten: {list}",
+        diag_log_none: "keine",
+        diag_log_header: "[BambuCompanion] Sensor '{eid}' nicht in hass.states.",
+
+        section_prints: "Drucke",
+        section_consumption: "Verbrauch gesamt",
+        section_this_month: "Diesen Monat",
+        section_last_print: "Letzter Druck",
+        tile_total: "Gesamt",
+        tile_successful: "Erfolgreich",
+        tile_failed: "Fehlgeschlagen",
+        tile_print_time: "Druckzeit",
+        tile_filament: "Filament",
+        tile_energy: "Energie",
+        tile_prints: "Drucke",
+        tile_cost: "Kosten",
+        tile_duration: "Dauer",
+        tile_total_cost: "Gesamtkosten",
+
+        maint_header: "Nächste Wartungen",
+        maint_due_suffix: "({n} fällig)",
+        maint_toggle_warnings: "⚠️ Nur Warnungen",
+        maint_toggle_all: "📋 Alle ({n})",
+        maint_empty_all: "Keine Wartungsaufgaben gefunden",
+        maint_empty_warnings: "✅ Keine fälligen Wartungen",
+        maint_footer: "{n} Aufgaben ({warn} fällig)",
+        maint_btn_done: "✅ Erledigt",
+        maint_btn_reset_tooltip: "Wartung zurücksetzen",
+        maint_sub_due: "hat {cur} erreicht (Intervall: {itv})",
+        maint_sub_progress: "{cur} / {itv}",
+        maint_unit_prints: "Drucke",
+        maint_confirm_title: "⚠️ Wartung zurücksetzen?",
+        maint_confirm_msg: "\"{name}\" wirklich auf 0 zurücksetzen? Diese Aktion kann nicht rückgängig gemacht werden.",
+        maint_confirm_yes: "🔄 Zurücksetzen",
+        maint_confirm_no: "❌ Abbrechen",
+        maint_reset_error: "BambuCompanion: Fehler beim Zurücksetzen:",
+
+        history_header: "Druckverlauf",
+        history_col_name: "Name / Datum",
+        history_col_duration: "Dauer",
+        history_col_filament: "Filament",
+        history_col_energy: "Energie",
+        history_col_cost: "Kosten",
+        history_empty: "Noch keine Drucke aufgezeichnet",
+        history_row_success: "✅ Erfolgreich",
+        history_row_failed: "❌ Fehlgeschlagen",
+        history_slide_preview: "\u{1F5BC}️ Druckvorschau",
+        history_slide_camera: "\u{1F4F7} Kameraaufnahme",
+        modal_title_success: "Erfolgreicher Druck",
+        modal_title_failed: "Fehlgeschlagener Druck",
+        modal_badge_success: "✅ Erfolgreich",
+        modal_badge_failed: "❌ Fehlgeschlagen",
+        modal_finished_at: "Beendet:",
+        modal_section_filament: "🧵 Filament",
+        modal_section_nozzle_bed: "🔧 Düse & Bett",
+        modal_section_job: "Druckdetails",
+        modal_section_laser: "🔆 Job-Details",
+        modal_section_cut: "✂️ Job-Details",
+        modal_section_energy: "⚡ Energie & Kosten",
+        modal_filaments_count: "Filamente ({n})",
+        modal_material: "Material",
+        modal_type: "Typ",
+        modal_color: "Farbe",
+        modal_source: "Lager",
+        modal_usage: "Verbrauch",
+        modal_material_cost: "Materialkosten",
+        modal_nozzle: "Düse",
+        modal_nozzle_temp: "Düsentemp.",
+        modal_bed_type: "Betttyp",
+        modal_bed_temp: "Betttemp.",
+        modal_plate: "Platte",
+        modal_duration: "Dauer",
+        modal_layers: "Schichten",
+        modal_layers_laser: "Ebenen/Durchläufe",
+        modal_started: "Gestartet",
+        modal_finished: "Beendet",
+        modal_energy: "Energie",
+        modal_energy_cost: "Energiekosten",
+        modal_total: "Gesamt",
+        tray_external_spool: "Extern (Spule)",
+        tray_external: "Extern",
+        tray_slot: "Slot {n}",
+
+        plate_cool_plate: "Cool Plate (PLA)",
+        plate_engineering_plate: "Engineering Plate (PETG/ABS)",
+        plate_high_temp_plate: "High-Temp Plate (ABS/ASA)",
+        plate_textured_plate: "Strukturierte Platte (PEI)",
+        plate_textured_pei_plate: "Strukturierte PEI-Platte",
+        plate_smooth_plate: "Glatte Platte (PEI)",
+        plate_smooth_pei_plate: "Glatte PEI-Platte",
+        plate_hot_plate: "Bambu Cool Plate",
+        plate_bambu_cool_plate: "Bambu Cool Plate",
+        plate_bambu_smooth_pla_plate: "Smooth PLA Plate",
+        plate_bambu_engineering_plate: "Engineering Plate",
+        plate_supertack_plate: "SuperTack Plate",
+        bed_textured_plate: "Strukturierte Platte (PEI)",
+        bed_smooth_plate: "Glatte Platte (PEI)",
+        bed_hot_plate: "Glatte PEI-Platte / High-Temp",
+        bed_high_temp_plate: "High-Temp Plate",
+        bed_cool_plate: "Cool Plate",
+        bed_eng_plate: "Engineering Plate",
+        bed_engineering_plate: "Engineering Plate",
+        bed_bambu_cool_plate: "Bambu Cool Plate",
+        bed_bambu_smooth_pla_plate: "Smooth PLA Plate",
+        bed_bambu_engineering_plate: "Engineering Plate",
+        bed_supertack_plate: "SuperTack Plate",
+        bed_textured_pei_plate: "Strukturierte PEI-Platte",
+        bed_smooth_pei_plate: "Glatte PEI-Platte",
+        nozzle_hardened_steel: "Gehärteter Stahl",
+        nozzle_stainless_steel: "Edelstahl",
+        nozzle_brass: "Messing",
+        nozzle_tungsten_carbide: "Wolframkarbid",
+        nozzle_high_flow_hardened_steel: "High-Flow Gehärteter Stahl",
+        nozzle_high_flow_stainless_steel: "High-Flow Edelstahl",
+        nozzle_high_flow_tungsten_carbide: "High-Flow Wolframkarbid",
+        nozzle_unknown: "Unbekannt",
+
+        card_overview_name: "Bambu Companion – Übersicht",
+        card_overview_desc: "Druckstatistiken (Zähler, Kosten, Energie) für einen Bambu-Drucker",
+        card_maintenance_name: "Bambu Companion – Wartung",
+        card_maintenance_desc: "Wartungsstatus aller Aufgaben mit Reset-Buttons",
+        card_history_name: "Bambu Companion – Druckverlauf",
+        card_history_desc: "Tabelle der letzten Drucke mit Dauer, Filament und Kosten",
+    },
 };
 
-// Bed/surface type as reported by ha-bambulab print_bed_type entity
-const BED_TYPE_LABELS = {
-    "textured_plate":         "Strukturierte Platte (PEI)",
-    "smooth_plate":           "Glatte Platte (PEI)",
-    "hot_plate":              "Glatte PEI-Platte / High-Temp",
-    "high_temp_plate":        "High-Temp Plate",
-    "cool_plate":             "Cool Plate",
-    "eng_plate":              "Engineering Plate",
-    "engineering_plate":      "Engineering Plate",
-    "bambu_cool_plate":       "Bambu Cool Plate",
-    "bambu_smooth_pla_plate": "Smooth PLA Plate",
-    "bambu_engineering_plate":"Engineering Plate",
-    "supertack_plate":        "SuperTack Plate",
-    "textured_pei_plate":     "Strukturierte PEI-Platte",
-    "smooth_pei_plate":       "Glatte PEI-Platte",
-};
-
-const NOZZLE_TYPE_LABELS = {
-    "hardened_steel":             "Gehärteter Stahl",
-    "stainless_steel":            "Edelstahl",
-    "brass":                      "Messing",
-    "tungsten_carbide":           "Wolframkarbid",
-    "high_flow_hardened_steel":   "High-Flow Gehärteter Stahl",
-    "high_flow_stainless_steel":  "High-Flow Edelstahl",
-    "high_flow_tungsten_carbide": "High-Flow Wolframkarbid",
-    "unknown":                    "Unbekannt",
-};
-
-function translatePlate(raw) {
-    if (!raw) return "–";
-    return PLATE_LABELS[raw.toLowerCase()] ?? raw;
+function _lang(hass) {
+    const raw = hass?.locale?.language || hass?.language
+        || (typeof document !== "undefined" && document.documentElement?.lang)
+        || (typeof navigator !== "undefined" && navigator.language)
+        || "en";
+    return String(raw).toLowerCase().split("-")[0];
 }
-function translateBedType(raw) {
-    if (!raw) return "–";
-    return BED_TYPE_LABELS[raw.toLowerCase()] ?? raw;
+
+function t(hass, key, params) {
+    const table = STRINGS[_lang(hass)] || STRINGS.en;
+    let s = table[key] ?? STRINGS.en[key] ?? key;
+    if (params) {
+        for (const k of Object.keys(params)) {
+            s = s.split(`{${k}}`).join(String(params[k]));
+        }
+    }
+    return s;
 }
-function translateNozzleType(raw) {
+
+function translatePlate(hass, raw) {
     if (!raw) return "–";
-    return NOZZLE_TYPE_LABELS[raw.toLowerCase()] ?? raw;
+    return t(hass, `plate_${raw.toLowerCase()}`).startsWith("plate_") ? raw : t(hass, `plate_${raw.toLowerCase()}`);
+}
+function translateBedType(hass, raw) {
+    if (!raw) return "–";
+    const v = t(hass, `bed_${raw.toLowerCase()}`);
+    return v.startsWith("bed_") ? raw : v;
+}
+function translateNozzleType(hass, raw) {
+    if (!raw) return "–";
+    const v = t(hass, `nozzle_${raw.toLowerCase()}`);
+    return v.startsWith("nozzle_") ? raw : v;
 }
 
 // ── Helpers ────────────────────────────────────────────────────────────────────
@@ -362,7 +642,7 @@ class BambuCompanionOverviewCard extends HTMLElement {
 
     _render() {
         if (!this._config?.serial) {
-            this.shadowRoot.innerHTML = `<ha-card><div style="padding:16px;color:var(--secondary-text-color)">Bitte einen Drucker in den Karteneinstellungen auswählen.</div></ha-card>`;
+            this.shadowRoot.innerHTML = `<ha-card><div style="padding:16px;color:var(--secondary-text-color)">${t(this._hass, "select_printer_hint")}</div></ha-card>`;
             return;
         }
         if (!this._hass || !this._config) return;
@@ -413,21 +693,30 @@ class BambuCompanionOverviewCard extends HTMLElement {
 
             const candidates = _findCandidates(h, serialLower);
             const mapInfo = mapKeys.length
-                ? `<b>${mapKeys.length} Keys in Entity-Map:</b><br>${mapKeys.sort().map(k => `&nbsp;&nbsp;<code>${k}</code> → <code>${this._entityMap[k]}</code>`).join("<br>")}`
-                : `<b>Entity-Map leer</b> – Serial "${serial}" nirgends in entity_id gefunden`;
+                ? t(h, "diag_map_keys", {
+                    n: mapKeys.length,
+                    rows: mapKeys.sort().map(k => `&nbsp;&nbsp;<code>${k}</code> → <code>${this._entityMap[k]}</code>`).join("<br>"),
+                })
+                : t(h, "diag_map_empty", { serial });
             const bcInfo = bcEntities.length
-                ? `<b>${bcEntities.length} bambu_companion-Entities für dieses Gerät:</b><br>${bcEntities.sort().map(e => `&nbsp;&nbsp;<code>${e}</code>`).join("<br>")}`
+                ? t(h, "diag_bc_entities", {
+                    n: bcEntities.length,
+                    rows: bcEntities.sort().map(e => `&nbsp;&nbsp;<code>${e}</code>`).join("<br>"),
+                })
                 : diagDeviceId
-                    ? `<b>Keine bambu_companion-Entities für device_id=${diagDeviceId}</b>`
-                    : `<b>Gerät mit Serial "${serialLower}" nicht im device-registry gefunden</b>`;
+                    ? t(h, "diag_bc_entities_none", { did: diagDeviceId })
+                    : t(h, "diag_device_not_found", { serial: serialLower });
             const candidateInfo = candidates.length
-                ? `<b>${candidates.length} Entities mit Serial im entity_id:</b><br>${candidates.map(e => `&nbsp;&nbsp;<code>${e}</code>`).join("<br>")}`
-                : `<b>Keine Entität mit "${serialLower}" im entity_id</b>`;
+                ? t(h, "diag_candidates", {
+                    n: candidates.length,
+                    rows: candidates.map(e => `&nbsp;&nbsp;<code>${e}</code>`).join("<br>"),
+                })
+                : t(h, "diag_candidates_none", { serial: serialLower });
             console.warn(
-                `[BambuCompanion] Sensor '${statusEid}' nicht in hass.states.\n` +
-                `Serial: ${serial} | device_id: ${diagDeviceId} | entityMap: [${mapKeys.join(", ")}]\n` +
-                `bc entities: [${bcEntities.join(", ")}]\n` +
-                `Kandidaten: ${candidates.join(", ") || "keine"}`
+                t(h, "diag_log_header", { eid: statusEid }) + "\n" +
+                t(h, "diag_log_serial", { serial, did: diagDeviceId, keys: mapKeys.join(", ") }) + "\n" +
+                t(h, "diag_log_bc", { eids: bcEntities.join(", ") }) + "\n" +
+                t(h, "diag_log_candidates", { list: candidates.join(", ") || t(h, "diag_log_none") })
             );
             this.shadowRoot.innerHTML = `
       <style>${SHARED_STYLE}
@@ -436,9 +725,9 @@ class BambuCompanionOverviewCard extends HTMLElement {
         hr { border:none; border-top:1px solid var(--divider-color); margin:8px 0; }
       </style>
       <ha-card>
-        <div class="card-header">⚠️ ${printer_name} – print_status nicht gefunden</div>
+        <div class="card-header">⚠️ ${t(h, "diag_status_not_found", { name: printer_name })}</div>
         <div style="font-size:0.8em;color:var(--error-color,#f44336);margin-bottom:4px">
-          Gesucht: <code>${statusEid}</code>
+          ${t(h, "diag_looking_for")} <code>${statusEid}</code>
         </div>
         <div class="diag">${bcInfo}</div>
         <hr>
@@ -447,11 +736,7 @@ class BambuCompanionOverviewCard extends HTMLElement {
         <div class="diag">${candidateInfo}</div>
         <hr>
         <div class="diag" style="color:var(--secondary-text-color)">
-          <b>Nächste Schritte:</b><br>
-          1. HA → Einstellungen → Geräte & Dienste → Bambu Companion → Entitäten prüfen<br>
-          2. Deaktivierte Entitäten aktivieren<br>
-          3. HA neu starten falls Entities fehlen<br>
-          4. HA-Log nach "bambu_companion" durchsuchen
+          ${t(h, "diag_next_steps")}
         </div>
       </ha-card>`;
             return;
@@ -499,44 +784,44 @@ class BambuCompanionOverviewCard extends HTMLElement {
         ${isPrinting ? `<div class="progress-bar"><div class="progress-fill"></div></div>` : ""}
 
         <section>
-          <div class="section-label">Drucke</div>
+          <div class="section-label">${t(h, "section_prints")}</div>
           <div class="grid-3">
-            <div class="tile" data-entity="${this._e('total_prints')}"><div class="tile-value">${totalPrints}</div><div class="tile-label">Gesamt</div></div>
-            <div class="tile" data-entity="${this._e('successful_prints')}"><div class="tile-value ok">${successPrints}</div><div class="tile-label">Erfolgreich</div></div>
-            <div class="tile" data-entity="${this._e('failed_prints')}"><div class="tile-value error">${failedPrints}</div><div class="tile-label">Fehlgeschlagen</div></div>
+            <div class="tile" data-entity="${this._e('total_prints')}"><div class="tile-value">${totalPrints}</div><div class="tile-label">${t(h, "tile_total")}</div></div>
+            <div class="tile" data-entity="${this._e('successful_prints')}"><div class="tile-value ok">${successPrints}</div><div class="tile-label">${t(h, "tile_successful")}</div></div>
+            <div class="tile" data-entity="${this._e('failed_prints')}"><div class="tile-value error">${failedPrints}</div><div class="tile-label">${t(h, "tile_failed")}</div></div>
           </div>
         </section>
 
         <section>
-          <div class="section-label">Verbrauch gesamt</div>
+          <div class="section-label">${t(h, "section_consumption")}</div>
           <div class="grid-3">
-            <div class="tile" data-entity="${this._e('total_print_time')}"><div class="tile-value">${printTime.toFixed(1)} h</div><div class="tile-label">Druckzeit</div></div>
-            <div class="tile" data-entity="${this._e('total_filament')}"><div class="tile-value">${filament.toFixed(0)} g</div><div class="tile-label">Filament</div></div>
-            <div class="tile" data-entity="${this._e('total_energy')}"><div class="tile-value">${energy.toFixed(2)} kWh</div><div class="tile-label">Energie</div></div>
+            <div class="tile" data-entity="${this._e('total_print_time')}"><div class="tile-value">${printTime.toFixed(1)} h</div><div class="tile-label">${t(h, "tile_print_time")}</div></div>
+            <div class="tile" data-entity="${this._e('total_filament')}"><div class="tile-value">${filament.toFixed(0)} g</div><div class="tile-label">${t(h, "tile_filament")}</div></div>
+            <div class="tile" data-entity="${this._e('total_energy')}"><div class="tile-value">${energy.toFixed(2)} kWh</div><div class="tile-label">${t(h, "tile_energy")}</div></div>
           </div>
         </section>
 
         <hr>
 
         <section>
-          <div class="section-label">Diesen Monat</div>
+          <div class="section-label">${t(h, "section_this_month")}</div>
           <div class="grid-2">
-            <div class="tile" data-entity="${this._e('monthly_prints')}"><div class="tile-value">${monthlyPrints}</div><div class="tile-label">Drucke</div></div>
-            <div class="tile" data-entity="${this._e('monthly_cost')}"><div class="tile-value">${monthlyCost.toFixed(2)} ${currency}</div><div class="tile-label">Kosten</div></div>
+            <div class="tile" data-entity="${this._e('monthly_prints')}"><div class="tile-value">${monthlyPrints}</div><div class="tile-label">${t(h, "tile_prints")}</div></div>
+            <div class="tile" data-entity="${this._e('monthly_cost')}"><div class="tile-value">${monthlyCost.toFixed(2)} ${currency}</div><div class="tile-label">${t(h, "tile_cost")}</div></div>
           </div>
         </section>
 
         <section>
-          <div class="section-label">Letzter Druck</div>
+          <div class="section-label">${t(h, "section_last_print")}</div>
           <div class="grid-2">
-            <div class="tile" data-entity="${this._e('last_print_duration')}"><div class="tile-value">${lastDuration} min</div><div class="tile-label">Dauer</div></div>
-            <div class="tile" data-entity="${this._e('last_print_cost')}"><div class="tile-value">${lastCost.toFixed(2)} ${currency}</div><div class="tile-label">Kosten</div></div>
+            <div class="tile" data-entity="${this._e('last_print_duration')}"><div class="tile-value">${lastDuration} min</div><div class="tile-label">${t(h, "tile_duration")}</div></div>
+            <div class="tile" data-entity="${this._e('last_print_cost')}"><div class="tile-value">${lastCost.toFixed(2)} ${currency}</div><div class="tile-label">${t(h, "tile_cost")}</div></div>
           </div>
         </section>
 
         <div class="tile" style="text-align:center" data-entity="${this._e('total_cost')}">
           <div class="tile-value">${totalCost.toFixed(2)} ${currency}</div>
-          <div class="tile-label">Gesamtkosten</div>
+          <div class="tile-label">${t(h, "tile_total_cost")}</div>
         </div>
       </ha-card>
     `;
@@ -557,7 +842,7 @@ class BambuCompanionOverviewCard extends HTMLElement {
 
     getCardSize() { return 7; }
     getGridOptions() { return { columns: 12, rows: 10, min_columns: 6, min_rows: 3 }; }
-    static getStubConfig() { return { serial: "", currency: "€", printer_name: "Bambu Drucker" }; }
+    static getStubConfig() { return { serial: "", currency: "€", printer_name: "" }; }
     static getConfigElement() { return document.createElement("bambu-companion-overview-card-editor"); }
 }
 
@@ -582,15 +867,15 @@ class BambuCompanionOverviewCardEditor extends HTMLElement {
         this.shadowRoot.innerHTML = `
       <style>${SHARED_EDITOR_STYLE}</style>
       <div class="row">
-        <label>Drucker *</label>
+        <label>${t(this._hass, "editor_printer")}</label>
         ${_printerSelect(printers, c.serial ?? "")}
       </div>
       <div class="row">
-        <label>Druckername (Anzeige in der Karte)</label>
-        <input id="printer_name" type="text" placeholder="Bambu Drucker">
+        <label>${t(this._hass, "editor_printer_name")}</label>
+        <input id="printer_name" type="text" placeholder="${t(this._hass, "editor_printer_name_placeholder")}">
       </div>
       <div class="row">
-        <label>Währungssymbol</label>
+        <label>${t(this._hass, "editor_currency")}</label>
         <input id="currency" type="text" placeholder="€">
       </div>`;
 
@@ -627,7 +912,7 @@ class BambuCompanionMaintenanceCard extends HTMLElement {
     _render() {
         if (!this._hass || !this._config) return;
         if (!this._config.serial) {
-            this.shadowRoot.innerHTML = `<ha-card><div style="padding:16px;color:var(--secondary-text-color)">Bitte einen Drucker in den Karteneinstellungen auswählen.</div></ha-card>`;
+            this.shadowRoot.innerHTML = `<ha-card><div style="padding:16px;color:var(--secondary-text-color)">${t(this._hass, "select_printer_hint")}</div></ha-card>`;
             return;
         }
         const h = this._hass;
@@ -701,10 +986,14 @@ class BambuCompanionMaintenanceCard extends HTMLElement {
         const tasks = maintEntityIds
             .map(id => {
                 const state = h.states[id];
+                // Strip the localized "Maintenance: " / "Wartung: " prefix from friendly_name.
+                // HA already translates friendly_name when the sensor uses a translation_key.
+                const fn = state.attributes.friendly_name ?? id;
+                const stripped = fn.replace(/^[^:]+:\s*/, "");
                 return {
                     id,
                     key: state.attributes.task_key ?? id,
-                    name: state.attributes.task_name ?? (state.attributes.friendly_name ?? id).replace(/^.*\bWartung:\s*/i, ""),
+                    name: stripped || state.attributes.task_name || fn,
                     status: state.state,
                     attrs: state.attributes,
                 };
@@ -716,28 +1005,28 @@ class BambuCompanionMaintenanceCard extends HTMLElement {
         const warnCount = tasks.filter(t => t.status === "warning").length;
         const visibleTasks = this._showAll ? tasks : tasks.filter(t => t.status === "warning");
 
-        const rows = visibleTasks.map(t => {
-            const warn = t.status === "warning";
-            const trigger = t.attrs.trigger ?? "";
-            const cur = t.attrs.current_value ?? 0;
-            const itv = t.attrs.interval ?? 0;
+        const rows = visibleTasks.map(task => {
+            const warn = task.status === "warning";
+            const trigger = task.attrs.trigger ?? "";
+            const cur = task.attrs.current_value ?? 0;
+            const itv = task.attrs.interval ?? 0;
             const fmt = (v) => (trigger === "print_count" || trigger === "laser_jobs")
-                ? `${Math.round(v)} Drucke` : `${parseFloat(v).toFixed(1)} h`;
+                ? `${Math.round(v)} ${t(h, "maint_unit_prints")}` : `${parseFloat(v).toFixed(1)} h`;
             const subText = warn
-                ? `hat ${fmt(cur)} erreicht (Intervall: ${fmt(itv)})`
-                : `${fmt(cur)} / ${fmt(itv)}`;
+                ? t(h, "maint_sub_due", { cur: fmt(cur), itv: fmt(itv) })
+                : t(h, "maint_sub_progress", { cur: fmt(cur), itv: fmt(itv) });
             return `
         <div class="task ${warn ? "warn" : "ok"}">
           <div class="task-left">
             <span class="task-icon">${warn ? "⚠️" : "✅"}</span>
             <div>
-              <div class="task-name">${t.name}</div>
+              <div class="task-name">${task.name}</div>
               <div class="task-sub ${warn ? "warning" : "muted"}">${subText}</div>
             </div>
           </div>
           ${warn
-            ? `<button class="reset-btn" data-task-name="${t.name}" data-select="${selectEntityId}" data-button="${resetBtnId}">✅ Erledigt</button>`
-            : `<button class="reset-btn-small" data-task-name="${t.name}" data-select="${selectEntityId}" data-button="${resetBtnId}" title="Wartung zurücksetzen">🔄</button>`
+            ? `<button class="reset-btn" data-task-key="${task.key}" data-task-name="${task.name}" data-select="${selectEntityId}" data-button="${resetBtnId}">${t(h, "maint_btn_done")}</button>`
+            : `<button class="reset-btn-small" data-task-key="${task.key}" data-task-name="${task.name}" data-select="${selectEntityId}" data-button="${resetBtnId}" title="${t(h, "maint_btn_reset_tooltip")}">🔄</button>`
           }
         </div>`;
         }).join("");
@@ -813,22 +1102,22 @@ class BambuCompanionMaintenanceCard extends HTMLElement {
       <ha-card style="position:relative">
         <div class="confirm-overlay" id="confirm-overlay">
           <div class="confirm-box">
-            <div class="confirm-title">⚠️ Wartung zurücksetzen?</div>
+            <div class="confirm-title">${t(h, "maint_confirm_title")}</div>
             <div class="confirm-msg" id="confirm-msg"></div>
             <div class="confirm-actions">
-              <button class="confirm-no"  id="confirm-no">❌ Abbrechen</button>
-              <button class="confirm-yes" id="confirm-yes">🔄 Zurücksetzen</button>
+              <button class="confirm-no"  id="confirm-no">${t(h, "maint_confirm_no")}</button>
+              <button class="confirm-yes" id="confirm-yes">${t(h, "maint_confirm_yes")}</button>
             </div>
           </div>
         </div>
         <div class="card-header-row">
-          <span class="card-header-title">🔧 Nächste Wartungen${warnCount > 0 ? ` <span style="color:var(--warning-color,#ff9800);font-size:0.85em">(${warnCount} fällig)</span>` : ""}</span>
-          <button class="toggle-btn" id="toggle-btn">${this._showAll ? "⚠️ Nur Warnungen" : `📋 Alle (${tasks.length})`}</button>
+          <span class="card-header-title">🔧 ${t(h, "maint_header")}${warnCount > 0 ? ` <span style="color:var(--warning-color,#ff9800);font-size:0.85em">${t(h, "maint_due_suffix", { n: warnCount })}</span>` : ""}</span>
+          <button class="toggle-btn" id="toggle-btn">${this._showAll ? t(h, "maint_toggle_warnings") : t(h, "maint_toggle_all", { n: tasks.length })}</button>
         </div>
         <div class="card-body">
-          ${visibleTasks.length ? rows : `<div class="empty">${this._showAll ? "Keine Wartungsaufgaben gefunden" : "✅ Keine fälligen Wartungen"}</div>`}
+          ${visibleTasks.length ? rows : `<div class="empty">${this._showAll ? t(h, "maint_empty_all") : t(h, "maint_empty_warnings")}</div>`}
         </div>
-        <div style="padding:0 16px 8px;font-size:0.7em;color:var(--secondary-text-color);text-align:right">${tasks.length} Aufgaben (${warnCount} fällig)</div>
+        <div style="padding:0 16px 8px;font-size:0.7em;color:var(--secondary-text-color);text-align:right">${t(h, "maint_footer", { n: tasks.length, warn: warnCount })}</div>
       </ha-card>
     `;
 
@@ -840,13 +1129,14 @@ class BambuCompanionMaintenanceCard extends HTMLElement {
         // Confirmation overlay logic
         const overlay   = this.shadowRoot.querySelector("#confirm-overlay");
         const confirmMsg = this.shadowRoot.querySelector("#confirm-msg");
-        let _pendingSelect = null, _pendingButton = null, _pendingTaskName = null;
+        let _pendingSelect = null, _pendingButton = null, _pendingTaskKey = null, _pendingTaskName = null;
 
-        const showConfirm = (taskName, selectEid, buttonEid) => {
+        const showConfirm = (taskKey, taskName, selectEid, buttonEid) => {
             _pendingSelect   = selectEid;
             _pendingButton   = buttonEid;
+            _pendingTaskKey  = taskKey;
             _pendingTaskName = taskName;
-            confirmMsg.textContent = `"${taskName}" wirklich auf 0 zurücksetzen? Diese Aktion kann nicht rückgängig gemacht werden.`;
+            confirmMsg.textContent = t(h, "maint_confirm_msg", { name: taskName });
             overlay.classList.add("visible");
             this._confirmVisible = true;
         };
@@ -855,6 +1145,7 @@ class BambuCompanionMaintenanceCard extends HTMLElement {
             this._confirmVisible = false;
             _pendingSelect = null;
             _pendingButton = null;
+            _pendingTaskKey = null;
             _pendingTaskName = null;
         };
 
@@ -862,21 +1153,21 @@ class BambuCompanionMaintenanceCard extends HTMLElement {
         overlay.addEventListener("click", (e) => { if (e.target === overlay) hideConfirm(); });
 
         this.shadowRoot.querySelector("#confirm-yes")?.addEventListener("click", async () => {
-            const selectEid  = _pendingSelect;
-            const buttonEid  = _pendingButton;
-            const taskName   = _pendingTaskName;
+            const selectEid = _pendingSelect;
+            const buttonEid = _pendingButton;
+            const taskKey   = _pendingTaskKey;
             hideConfirm();
             try {
-                await this._hass.callService("select", "select_option", { entity_id: selectEid, option: taskName });
+                await this._hass.callService("select", "select_option", { entity_id: selectEid, option: taskKey });
                 await this._hass.callService("button", "press", { entity_id: buttonEid });
             } catch (e) {
-                console.error("BambuCompanion: Fehler beim Zurücksetzen:", e);
+                console.error(t(h, "maint_reset_error"), e);
             }
         });
 
         this.shadowRoot.querySelectorAll(".reset-btn, .reset-btn-small").forEach(btn => {
             btn.addEventListener("click", () => {
-                showConfirm(btn.dataset.taskName, btn.dataset.select, btn.dataset.button);
+                showConfirm(btn.dataset.taskKey, btn.dataset.taskName, btn.dataset.select, btn.dataset.button);
             });
         });
     }
@@ -908,7 +1199,7 @@ class BambuCompanionMaintenanceCardEditor extends HTMLElement {
         this.shadowRoot.innerHTML = `
       <style>${SHARED_EDITOR_STYLE}</style>
       <div class="row">
-        <label>Drucker *</label>
+        <label>${t(this._hass, "editor_printer")}</label>
         ${_printerSelect(printers, c.serial ?? "")}
       </div>`;
 
@@ -953,7 +1244,7 @@ class BambuCompanionHistoryCard extends HTMLElement {
         // Don't re-render while the detail modal is open — it would destroy the overlay
         if (this.shadowRoot.querySelector(".modal-overlay")) return;
         if (!this._config.serial) {
-            this.shadowRoot.innerHTML = `<ha-card><div style="padding:16px;color:var(--secondary-text-color)">Bitte einen Drucker in den Karteneinstellungen auswählen.</div></ha-card>`;
+            this.shadowRoot.innerHTML = `<ha-card><div style="padding:16px;color:var(--secondary-text-color)">${t(this._hass, "select_printer_hint")}</div></ha-card>`;
             return;
         }
         const h = this._hass;
@@ -1018,7 +1309,7 @@ class BambuCompanionHistoryCard extends HTMLElement {
         <tr class="print-row${ok ? "" : " row-failed"}" data-idx="${idx}" style="cursor:pointer">
           <td style="width:56px;padding-right:4px">${thumbHtml}</td>
           <td>
-            <div style="font-weight:500;font-size:0.9em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:140px">${printName || (ok ? "✅ Erfolgreich" : "❌ Fehlgeschlagen")}</div>
+            <div style="font-weight:500;font-size:0.9em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:140px">${printName || (ok ? t(h, "history_row_success") : t(h, "history_row_failed"))}</div>
             <div class="muted" style="font-size:0.78em">${dateStr}</div>
             ${swatchesRow}
           </td>
@@ -1117,24 +1408,24 @@ class BambuCompanionHistoryCard extends HTMLElement {
         .close-btn:hover { opacity: 0.75; }
       </style>
       <ha-card>
-        <div class="card-header">📋 Druckverlauf</div>
+        <div class="card-header">📋 ${t(h, "history_header")}</div>
         ${history.length ? `
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
                   <th style="width:56px"></th>
-                  <th>Name / Datum</th>
-                  <th style="text-align:right">Dauer</th>
-                  <th style="text-align:right">Filament</th>
-                  <th style="text-align:right">Energie</th>
-                  <th style="text-align:right">Kosten</th>
+                  <th>${t(h, "history_col_name")}</th>
+                  <th style="text-align:right">${t(h, "history_col_duration")}</th>
+                  <th style="text-align:right">${t(h, "history_col_filament")}</th>
+                  <th style="text-align:right">${t(h, "history_col_energy")}</th>
+                  <th style="text-align:right">${t(h, "history_col_cost")}</th>
                 </tr>
               </thead>
               <tbody>${rows}</tbody>
             </table>
           </div>
-        ` : '<div class="empty">Noch keine Drucke aufgezeichnet</div>'}
+        ` : `<div class="empty">${t(h, "history_empty")}</div>`}
       </ha-card>
     `;
 
@@ -1226,7 +1517,7 @@ class BambuCompanionHistoryCard extends HTMLElement {
                   <div class="slide-ctrl">
                     <button class="slide-btn" id="slide-prev">&#8249;</button>
                     <div class="slide-center">
-                      <span class="slide-label" id="slide-label">&#128444;&#65039; Druckvorschau</span>
+                      <span class="slide-label" id="slide-label">${t(this._hass, "history_slide_preview")}</span>
                       <div class="slide-dots">
                         <span class="slide-dot active" id="dot-0"></span>
                         <span class="slide-dot" id="dot-1"></span>
@@ -1239,7 +1530,7 @@ class BambuCompanionHistoryCard extends HTMLElement {
         const _applySlider = (imgArea) => {
             const slides  = [imgArea.querySelector("#slide-cover"), imgArea.querySelector("#slide-camera")];
             const dots    = [imgArea.querySelector("#dot-0"),       imgArea.querySelector("#dot-1")];
-            const labels  = ["\u{1F5BC}\uFE0F Druckvorschau", "\u{1F4F7} Kameraaufnahme"];
+            const labels  = [t(this._hass, "history_slide_preview"), t(this._hass, "history_slide_camera")];
             const labelEl = imgArea.querySelector("#slide-label");
             let cur = 0;
             const go = (i) => {
@@ -1262,7 +1553,7 @@ class BambuCompanionHistoryCard extends HTMLElement {
             const rl  = raw.toLowerCase();
             const nameResolved = (rl === "none" || rl === "unknown" || rl === "empty" || raw === "")
                 ? ""
-                : (rl.startsWith("external spool") ? "Extern (Spule)" : raw);
+                : (rl.startsWith("external spool") ? t(this._hass, "tray_external_spool") : raw);
             const type   = t.type || "";
             const name   = nameResolved || type || "–";
             const rawCol = t.color || "";
@@ -1286,11 +1577,11 @@ class BambuCompanionHistoryCard extends HTMLElement {
             let source = "–";
             if (!isExt && amsIdx != null && slotIdx != null) {
                 const lbl = amsModel ? `${amsModel} ${dispNum}` : (isHT ? `AMS HT ${dispNum}` : `AMS ${dispNum}`);
-                source = `${lbl}, Slot ${parseInt(slotIdx) + 1}`;
+                source = `${lbl}, ${t(this._hass, "tray_slot", { n: parseInt(slotIdx) + 1 })}`;
             } else if (!isExt && amsIdx != null) {
                 source = amsModel ? `${amsModel} ${dispNum}` : (isHT ? `AMS HT ${dispNum}` : `AMS ${dispNum}`);
             } else if (isExt || (name && name !== "–")) {
-                source = "Extern";
+                source = t(this._hass, "tray_external");
             }
             return { name, type: type || "–", hexC, swatch, colorDisplay, source };
         };
@@ -1321,9 +1612,9 @@ class BambuCompanionHistoryCard extends HTMLElement {
         const source    = primary.source || "–";
 
         const nozzleDia = p.nozzle_diameter != null ? `${p.nozzle_diameter} mm` : "–";
-        const nozzleType = translateNozzleType(p.nozzle_type);
+        const nozzleType = translateNozzleType(this._hass, p.nozzle_type);
         const nozzleTemp = p.avg_nozzle_temp ? `${Math.round(p.avg_nozzle_temp)} °C` : "–";
-        const bedType = translateBedType(p.bed_type);
+        const bedType = translateBedType(this._hass, p.bed_type);
         const bedTemp = p.avg_bed_temp ? `${Math.round(p.avg_bed_temp)} °C` : "–";
         const layers = (p.layer_count > 0)
             ? (ok ? `${p.layer_count}` : `${p.current_layer || "?"} / ${p.layer_count}`)
@@ -1335,7 +1626,8 @@ class BambuCompanionHistoryCard extends HTMLElement {
         const energyKwh = p.energy_kwh != null ? `${parseFloat(p.energy_kwh).toFixed(3)} kWh` : "–";
         const energyCost = p.energy_cost != null ? `${parseFloat(p.energy_cost).toFixed(2)} ${currency}` : "–";
         const totalCost = p.total_cost != null ? `${parseFloat(p.total_cost).toFixed(2)} ${currency}` : "–";
-        const plate = translatePlate(p.plate);
+        const plate = translatePlate(this._hass, p.plate);
+        const h = this._hass;
 
         const row2 = (label1, val1, label2, val2) => `
           <div class="detail-item"><label>${label1}</label><span>${val1}</span></div>
@@ -1345,7 +1637,7 @@ class BambuCompanionHistoryCard extends HTMLElement {
         const isMultiFilament = trayInfos.length > 1;
         const filamentSectionHtml = isMultiFilament
             ? `<div class="detail-item detail-full">
-                <label>Filamente (${trayInfos.length})</label>
+                <label>${t(h, "modal_filaments_count", { n: trayInfos.length })}</label>
                 <div class="tray-list">
                   ${trayInfos.map(ti => `
                     <div class="tray-row">
@@ -1355,8 +1647,8 @@ class BambuCompanionHistoryCard extends HTMLElement {
                     </div>`).join("")}
                 </div>
               </div>`
-            : `${row2("Material", trayName, "Typ", trayType)}
-               ${row2("Farbe", trayColor, "Lager", source)}`;
+            : `${row2(t(h, "modal_material"), trayName, t(h, "modal_type"), trayType)}
+               ${row2(t(h, "modal_color"), trayColor, t(h, "modal_source"), source)}`;
 
         const overlay = document.createElement("div");
         overlay.className = "modal-overlay";
@@ -1364,44 +1656,44 @@ class BambuCompanionHistoryCard extends HTMLElement {
           <div class="modal">
             ${imgAreaHtml}
             <div class="modal-body">
-              <div class="modal-title">${printName || (ok ? "Erfolgreicher Druck" : "Fehlgeschlagener Druck")}</div>
-              <div class="modal-date">Beendet: ${dateEnd}</div>
-              <span class="modal-badge ${ok ? "badge-ok" : "badge-fail"}">${ok ? "✅ Erfolgreich" : "❌ Fehlgeschlagen"} – ${progress}</span>
+              <div class="modal-title">${printName || (ok ? t(h, "modal_title_success") : t(h, "modal_title_failed"))}</div>
+              <div class="modal-date">${t(h, "modal_finished_at")} ${dateEnd}</div>
+              <span class="modal-badge ${ok ? "badge-ok" : "badge-fail"}">${ok ? t(h, "modal_badge_success") : t(h, "modal_badge_failed")} – ${progress}</span>
 
               ${!isLaserOrCut ? `
               <div class="modal-section">
-                <div class="modal-section-title">🧵 Filament</div>
+                <div class="modal-section-title">${t(h, "modal_section_filament")}</div>
                 <div class="detail-grid">
                   ${filamentSectionHtml}
-                  ${row2("Verbrauch", filWeight, "Materialkosten", filCost)}
+                  ${row2(t(h, "modal_usage"), filWeight, t(h, "modal_material_cost"), filCost)}
                 </div>
               </div>` : ""}
 
               ${!isLaserOrCut ? `
               <div class="modal-section">
-                <div class="modal-section-title">🔧 Düse & Bett</div>
+                <div class="modal-section-title">${t(h, "modal_section_nozzle_bed")}</div>
                 <div class="detail-grid">
-                  ${row2("Düse", nozzleDia, "Typ", nozzleType)}
-                  ${row2("Düsentemp.", nozzleTemp, "Betttyp", bedType)}
-                  ${row2("Betttemp.", bedTemp, "Platte", plate)}
+                  ${row2(t(h, "modal_nozzle"), nozzleDia, t(h, "modal_type"), nozzleType)}
+                  ${row2(t(h, "modal_nozzle_temp"), nozzleTemp, t(h, "modal_bed_type"), bedType)}
+                  ${row2(t(h, "modal_bed_temp"), bedTemp, t(h, "modal_plate"), plate)}
                 </div>
               </div>` : ""}
 
               <div class="modal-section">
-                <div class="modal-section-title">📊 ${isLaserOrCut ? (jobType === "cut" ? "✂️ Job-Details" : "🔆 Job-Details") : "Druckdetails"}</div>
+                <div class="modal-section-title">📊 ${isLaserOrCut ? (jobType === "cut" ? t(h, "modal_section_cut") : t(h, "modal_section_laser")) : t(h, "modal_section_job")}</div>
                 <div class="detail-grid">
-                  ${row2("Dauer", duration, isLaserOrCut ? "Ebenen/Durchläufe" : "Schichten", layers)}
-                  ${row2("Gestartet", dateStart, "Beendet", dateEnd)}
+                  ${row2(t(h, "modal_duration"), duration, isLaserOrCut ? t(h, "modal_layers_laser") : t(h, "modal_layers"), layers)}
+                  ${row2(t(h, "modal_started"), dateStart, t(h, "modal_finished"), dateEnd)}
                 </div>
               </div>
 
               <div class="modal-section">
-                <div class="modal-section-title">⚡ Energie & Kosten</div>
+                <div class="modal-section-title">${t(h, "modal_section_energy")}</div>
                 <div class="detail-grid">
-                  ${row2("Energie", energyKwh, "Energiekosten", energyCost)}
+                  ${row2(t(h, "modal_energy"), energyKwh, t(h, "modal_energy_cost"), energyCost)}
                   ${!isLaserOrCut
-                    ? row2("Materialkosten", filCost, "Gesamt", totalCost)
-                    : row2("Gesamt", totalCost, "", "")}
+                    ? row2(t(h, "modal_material_cost"), filCost, t(h, "modal_total"), totalCost)
+                    : row2(t(h, "modal_total"), totalCost, "", "")}
                 </div>
               </div>
             </div>
@@ -1458,15 +1750,15 @@ class BambuCompanionHistoryCardEditor extends HTMLElement {
         this.shadowRoot.innerHTML = `
       <style>${SHARED_EDITOR_STYLE}</style>
       <div class="row">
-        <label>Drucker *</label>
+        <label>${t(this._hass, "editor_printer")}</label>
         ${_printerSelect(printers, c.serial ?? "")}
       </div>
       <div class="row">
-        <label>Anzahl Einträge (0 = alle anzeigen)</label>
+        <label>${t(this._hass, "editor_max_entries")}</label>
         <input id="max_entries" type="number" min="0" step="5" placeholder="20">
       </div>
       <div class="row">
-        <label>Maximale Höhe in px (0 = unbegrenzt)</label>
+        <label>${t(this._hass, "editor_max_height")}</label>
         <input id="max_height" type="number" min="0" step="50" placeholder="400">
       </div>`;
 
@@ -1504,20 +1796,20 @@ window.customCards = window.customCards || [];
 window.customCards.push(
     {
         type: "bambu-companion-overview-card",
-        name: "Bambu Companion – Übersicht",
-        description: "Druckstatistiken (Zähler, Kosten, Energie) für einen Bambu-Drucker",
+        name: t(null, "card_overview_name"),
+        description: t(null, "card_overview_desc"),
         preview: true,
     },
     {
         type: "bambu-companion-maintenance-card",
-        name: "Bambu Companion – Wartung",
-        description: "Wartungsstatus aller Aufgaben mit Reset-Buttons",
+        name: t(null, "card_maintenance_name"),
+        description: t(null, "card_maintenance_desc"),
         preview: true,
     },
     {
         type: "bambu-companion-history-card",
-        name: "Bambu Companion – Druckverlauf",
-        description: "Tabelle der letzten Drucke mit Dauer, Filament und Kosten",
+        name: t(null, "card_history_name"),
+        description: t(null, "card_history_desc"),
         preview: true,
     }
 );
