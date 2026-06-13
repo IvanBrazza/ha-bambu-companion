@@ -349,14 +349,136 @@
         }
     },
     "entity": {
+        "sensor": {
+            "print_status": { "name": "Print status" },
+            "print_progress": { "name": "Print progress" },
+            "total_prints": { "name": "Total prints", "unit_of_measurement": "prints" },
+            "successful_prints": { "name": "Successful prints", "unit_of_measurement": "prints" },
+            "failed_prints": { "name": "Failed prints", "unit_of_measurement": "prints" },
+            "total_print_time": { "name": "Total print time" },
+            "total_energy": { "name": "Total energy" },
+            "total_filament": { "name": "Total filament" },
+            "total_cost": { "name": "Total cost" },
+            "monthly_cost": { "name": "Cost this month" },
+            "monthly_prints": { "name": "Prints this month", "unit_of_measurement": "prints" },
+            "last_print_duration": { "name": "Last print duration" },
+            "last_print_cost": { "name": "Last print cost" },
+            "total_filament_cost": { "name": "Total filament cost" },
+            "total_energy_cost": { "name": "Total energy cost" },
+            "nozzle_hours": { "name": "Nozzle hours" },
+            "left_nozzle_hours": { "name": "Left nozzle hours" },
+            "right_nozzle_hours": { "name": "Right nozzle hours" },
+            "laser_hours": { "name": "Laser hours" },
+            "maint_nozzle_clean": { "name": "Maintenance: Clean toolhead nozzle" },
+            "maint_nozzle_replace": { "name": "Maintenance: Toolhead nozzle replaced (reset hours counter)" },
+            "maint_left_nozzle_clean": { "name": "Maintenance: Clean toolhead left nozzle" },
+            "maint_left_nozzle_replace": { "name": "Maintenance: Toolhead left nozzle replaced (reset hours counter)" },
+            "maint_right_nozzle_clean": { "name": "Maintenance: Clean toolhead right nozzle" },
+            "maint_right_nozzle_replace": { "name": "Maintenance: Toolhead right nozzle replaced (reset hours counter)" },
+            "maint_filament_cutter": { "name": "Maintenance: Check / replace filament cutter" },
+            "maint_ptfe_tube": { "name": "Maintenance: Check / replace PTFE tube" },
+            "maint_heatbreak": { "name": "Maintenance: Clean hotend / heatbreak" },
+            "maint_lube_linear": { "name": "Maintenance: Clean & preserve Y/Z linear rods" },
+            "maint_lube_z": { "name": "Maintenance: Lubricate Z lead screws" },
+            "maint_carbon_rods": { "name": "Maintenance: Clean carbon rods (IPA only, no oil!)" },
+            "maint_belt": { "name": "Maintenance: Check belt tension (X & Y)" },
+            "maint_extruder_gear": { "name": "Maintenance: Clean extruder gear" },
+            "maint_toolhead_cable": { "name": "Maintenance: Inspect toolhead cable" },
+            "maint_clean_bed": { "name": "Maintenance: Clean print bed" },
+            "maint_fans_clean": { "name": "Maintenance: Clean all fans" },
+            "maint_hepa_filter": { "name": "Maintenance: Replace chamber HEPA filter" },
+            "maint_carbon_filter": { "name": "Maintenance: Replace activated carbon filter" },
+            "maint_ams_wiper": { "name": "Maintenance: Clean purge wiper" },
+            "maint_ams_gears": { "name": "Maintenance: Clean AMS gears / rollers" },
+            "maint_resonance_cal": { "name": "Maintenance: Resonance compensation calibration" },
+            "maint_flow_cal": { "name": "Maintenance: Flow rate calibration" },
+            "maint_laser_lens": { "name": "Maintenance: Clean laser head lens & fan" },
+            "maint_laser_deep": { "name": "Maintenance: Deep clean laser head" },
+            "maint_laser_bed": { "name": "Maintenance: Clean laser bed" },
+            "maint_laser_safety": { "name": "Maintenance: Check laser safety window" },
+            "maint_vortek_lube": { "name": "Maintenance: Lubricate rack guides" },
+            "maint_vortek_wear": { "name": "Maintenance: Check hotend slots for wear" }
+        },
         "select": {
             "maintenance_task_select": {
-                "name": "Maintenance task"
+                "name": "Maintenance task",
+                "state": {
+                    "nozzle_clean": "Clean toolhead nozzle",
+                    "nozzle_replace": "Toolhead nozzle replaced (reset hours counter)",
+                    "left_nozzle_clean": "Clean toolhead left nozzle",
+                    "left_nozzle_replace": "Toolhead left nozzle replaced (reset hours counter)",
+                    "right_nozzle_clean": "Clean toolhead right nozzle",
+                    "right_nozzle_replace": "Toolhead right nozzle replaced (reset hours counter)",
+                    "filament_cutter": "Check / replace filament cutter",
+                    "ptfe_tube": "Check / replace PTFE tube",
+                    "heatbreak": "Clean hotend / heatbreak",
+                    "lube_linear": "Clean & preserve Y/Z linear rods",
+                    "lube_z": "Lubricate Z lead screws",
+                    "carbon_rods": "Clean carbon rods (IPA only, no oil!)",
+                    "belt": "Check belt tension (X & Y)",
+                    "extruder_gear": "Clean extruder gear",
+                    "toolhead_cable": "Inspect toolhead cable",
+                    "clean_bed": "Clean print bed",
+                    "fans_clean": "Clean all fans",
+                    "hepa_filter": "Replace chamber HEPA filter",
+                    "carbon_filter": "Replace activated carbon filter",
+                    "ams_wiper": "Clean purge wiper",
+                    "ams_gears": "Clean AMS gears / rollers",
+                    "resonance_cal": "Resonance compensation calibration",
+                    "flow_cal": "Flow rate calibration",
+                    "laser_lens": "Clean laser head lens & fan",
+                    "laser_deep": "Deep clean laser head",
+                    "laser_bed": "Clean laser bed",
+                    "laser_safety": "Check laser safety window",
+                    "vortek_lube": "Lubricate rack guides",
+                    "vortek_wear": "Check hotend slots for wear"
+                }
+            },
+            "nozzle_active_single": {
+                "name": "Active nozzle",
+                "state": {
+                    "__add_nozzle__": "➕ Add new nozzle",
+                    "__delete_nozzle__": "🗑️ Delete active nozzle"
+                }
+            },
+            "nozzle_active_left": {
+                "name": "Active nozzle (left)",
+                "state": {
+                    "__add_nozzle__": "➕ Add new nozzle",
+                    "__delete_nozzle__": "🗑️ Delete active nozzle"
+                }
+            },
+            "nozzle_active_right": {
+                "name": "Active nozzle (right)",
+                "state": {
+                    "__add_nozzle__": "➕ Add new nozzle",
+                    "__delete_nozzle__": "🗑️ Delete active nozzle"
+                }
             }
         },
         "button": {
             "reset_selected_task": {
                 "name": "Reset maintenance task"
+            },
+            "reset_active_nozzle_single": {
+                "name": "Reset active nozzle"
+            },
+            "reset_active_nozzle_left": {
+                "name": "Reset active left nozzle"
+            },
+            "reset_active_nozzle_right": {
+                "name": "Reset active right nozzle"
+            }
+        },
+        "text": {
+            "nozzle_label_single": {
+                "name": "Nozzle name"
+            },
+            "nozzle_label_left": {
+                "name": "Nozzle name (left)"
+            },
+            "nozzle_label_right": {
+                "name": "Nozzle name (right)"
             }
         }
     }

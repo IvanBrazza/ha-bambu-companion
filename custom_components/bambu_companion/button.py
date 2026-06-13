@@ -36,10 +36,10 @@ async def async_setup_entry(
 
     # Nozzle slot reset buttons
     if features.get("dual_nozzle"):
-        entities.append(BcResetActiveNozzleButton(coordinator, entry, serial, "left", "Aktive Linke Düse zurücksetzen"))
-        entities.append(BcResetActiveNozzleButton(coordinator, entry, serial, "right", "Aktive Rechte Düse zurücksetzen"))
+        entities.append(BcResetActiveNozzleButton(coordinator, entry, serial, "left"))
+        entities.append(BcResetActiveNozzleButton(coordinator, entry, serial, "right"))
     else:
-        entities.append(BcResetActiveNozzleButton(coordinator, entry, serial, "single", "Aktive Düse zurücksetzen"))
+        entities.append(BcResetActiveNozzleButton(coordinator, entry, serial, "single"))
 
     if entities:
         async_add_entities(entities)
@@ -57,7 +57,7 @@ class BcResetSelectedTaskButton(ButtonEntity):
     ) -> None:
         self._coordinator = coordinator
         self._serial = serial
-        self._task_key_by_name: dict[str, str] = {t["name"]: t["key"] for t in tasks}
+        self._task_keys: set[str] = {t["key"] for t in tasks}
         self._attr_has_entity_name = True
         self._attr_translation_key = "reset_selected_task"
         self._attr_unique_id = f"bc_{serial}_reset_selected_task"
@@ -74,10 +74,10 @@ class BcResetSelectedTaskButton(ButtonEntity):
                 select_entity_id,
             )
             return
-        task_key = self._task_key_by_name.get(state.state)
-        if task_key is None:
+        task_key = state.state
+        if task_key not in self._task_keys:
             _LOGGER.warning(
-                "Cannot reset maintenance task: unknown task name '%s'", state.state
+                "Cannot reset maintenance task: unknown task key '%s'", task_key
             )
             return
         await self._coordinator.async_reset_maintenance_task(task_key)
@@ -86,18 +86,19 @@ class BcResetSelectedTaskButton(ButtonEntity):
 class BcResetActiveNozzleButton(ButtonEntity):
     """Resets the hour counter of the currently active nozzle slot."""
 
+    _attr_has_entity_name = True
+
     def __init__(
         self,
         coordinator: BambuPrintTrackerCoordinator,
         entry: ConfigEntry,
         serial: str,
         position: str,
-        name: str,
     ) -> None:
         self._coordinator = coordinator
         self._serial = serial
         self._position = position
-        self._attr_name = name
+        self._attr_translation_key = f"reset_active_nozzle_{position}"
         self._attr_unique_id = f"bc_{serial}_reset_nozzle_{position}"
         self.entity_id = f"button.bc_{serial.lower()}_reset_nozzle_{position}"
         self._attr_icon = "mdi:restart"

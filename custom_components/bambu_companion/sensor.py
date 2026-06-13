@@ -32,37 +32,37 @@ async def async_setup_entry(
     currency = entry.data.get("currency", "€")
 
     entities: list[SensorEntity] = [
-        BcStatSensor(coordinator, entry, serial, "print_status", "Druckstatus", "mdi:printer-3d-nozzle", None, None),
-        BcStatSensor(coordinator, entry, serial, "print_progress", "Druckfortschritt", "mdi:progress-clock", None, "%"),
-        BcStatSensor(coordinator, entry, serial, "total_prints", "Drucke gesamt", "mdi:printer-3d", None, "Drucke"),
-        BcStatSensor(coordinator, entry, serial, "successful_prints", "Erfolgreiche Drucke", "mdi:check-circle", None, "Drucke"),
-        BcStatSensor(coordinator, entry, serial, "failed_prints", "Fehlgeschlagene Drucke", "mdi:close-circle", None, "Drucke"),
-        BcStatSensor(coordinator, entry, serial, "total_print_time", "Druckzeit gesamt", "mdi:clock-outline", SensorStateClass.TOTAL_INCREASING, UnitOfTime.HOURS),
-        BcStatSensor(coordinator, entry, serial, "total_energy", "Energie gesamt", "mdi:lightning-bolt", SensorStateClass.TOTAL_INCREASING, UnitOfEnergy.KILO_WATT_HOUR),
-        BcStatSensor(coordinator, entry, serial, "total_filament", "Filament gesamt", "mdi:weight-gram", SensorStateClass.TOTAL_INCREASING, "g"),
-        BcStatSensor(coordinator, entry, serial, "total_cost", "Kosten gesamt", "mdi:currency-eur", SensorStateClass.TOTAL_INCREASING, currency),
-        BcStatSensor(coordinator, entry, serial, "monthly_cost", "Kosten diesen Monat", "mdi:calendar-month", None, currency),
-        BcStatSensor(coordinator, entry, serial, "monthly_prints", "Drucke diesen Monat", "mdi:calendar-month", None, "Drucke"),
-        BcStatSensor(coordinator, entry, serial, "last_print_duration", "Dauer letzter Druck", "mdi:timer-outline", None, UnitOfTime.MINUTES),
-        BcStatSensor(coordinator, entry, serial, "last_print_cost", "Kosten letzter Druck", "mdi:currency-eur", None, currency),
-        BcStatSensor(coordinator, entry, serial, "total_filament_cost", "Filamentkosten gesamt", "mdi:currency-eur", SensorStateClass.TOTAL_INCREASING, currency),
-        BcStatSensor(coordinator, entry, serial, "total_energy_cost", "Energiekosten gesamt", "mdi:lightning-bolt-circle", SensorStateClass.TOTAL_INCREASING, currency),
+        BcStatSensor(coordinator, entry, serial, "print_status", "mdi:printer-3d-nozzle", None, None),
+        BcStatSensor(coordinator, entry, serial, "print_progress", "mdi:progress-clock", None, "%"),
+        BcStatSensor(coordinator, entry, serial, "total_prints", "mdi:printer-3d", None, None),
+        BcStatSensor(coordinator, entry, serial, "successful_prints", "mdi:check-circle", None, None),
+        BcStatSensor(coordinator, entry, serial, "failed_prints", "mdi:close-circle", None, None),
+        BcStatSensor(coordinator, entry, serial, "total_print_time", "mdi:clock-outline", SensorStateClass.TOTAL_INCREASING, UnitOfTime.HOURS),
+        BcStatSensor(coordinator, entry, serial, "total_energy", "mdi:lightning-bolt", SensorStateClass.TOTAL_INCREASING, UnitOfEnergy.KILO_WATT_HOUR),
+        BcStatSensor(coordinator, entry, serial, "total_filament", "mdi:weight-gram", SensorStateClass.TOTAL_INCREASING, "g"),
+        BcStatSensor(coordinator, entry, serial, "total_cost", "mdi:currency-eur", SensorStateClass.TOTAL_INCREASING, currency),
+        BcStatSensor(coordinator, entry, serial, "monthly_cost", "mdi:calendar-month", None, currency),
+        BcStatSensor(coordinator, entry, serial, "monthly_prints", "mdi:calendar-month", None, None),
+        BcStatSensor(coordinator, entry, serial, "last_print_duration", "mdi:timer-outline", None, UnitOfTime.MINUTES),
+        BcStatSensor(coordinator, entry, serial, "last_print_cost", "mdi:currency-eur", None, currency),
+        BcStatSensor(coordinator, entry, serial, "total_filament_cost", "mdi:currency-eur", SensorStateClass.TOTAL_INCREASING, currency),
+        BcStatSensor(coordinator, entry, serial, "total_energy_cost", "mdi:lightning-bolt-circle", SensorStateClass.TOTAL_INCREASING, currency),
     ]
 
     if features.get("dual_nozzle"):
         # Dual nozzle: track each nozzle separately, skip generic nozzle_hours
         entities += [
-            BcStatSensor(coordinator, entry, serial, "left_nozzle_hours", "Linke Düse Betriebsstunden", "mdi:clock", SensorStateClass.TOTAL_INCREASING, UnitOfTime.HOURS),
-            BcStatSensor(coordinator, entry, serial, "right_nozzle_hours", "Rechte Düse Betriebsstunden", "mdi:clock", SensorStateClass.TOTAL_INCREASING, UnitOfTime.HOURS),
+            BcStatSensor(coordinator, entry, serial, "left_nozzle_hours", "mdi:clock", SensorStateClass.TOTAL_INCREASING, UnitOfTime.HOURS),
+            BcStatSensor(coordinator, entry, serial, "right_nozzle_hours", "mdi:clock", SensorStateClass.TOTAL_INCREASING, UnitOfTime.HOURS),
         ]
     else:
         entities.append(
-            BcStatSensor(coordinator, entry, serial, "nozzle_hours", "Düse Betriebsstunden", "mdi:clock", SensorStateClass.TOTAL_INCREASING, UnitOfTime.HOURS)
+            BcStatSensor(coordinator, entry, serial, "nozzle_hours", "mdi:clock", SensorStateClass.TOTAL_INCREASING, UnitOfTime.HOURS)
         )
 
     if features.get("laser"):
         entities.append(
-            BcStatSensor(coordinator, entry, serial, "laser_hours", "Laser Betriebsstunden", "mdi:laser-pointer", SensorStateClass.TOTAL_INCREASING, UnitOfTime.HOURS)
+            BcStatSensor(coordinator, entry, serial, "laser_hours", "mdi:laser-pointer", SensorStateClass.TOTAL_INCREASING, UnitOfTime.HOURS)
         )
 
     # Maintenance sensors
@@ -79,13 +79,14 @@ async def async_setup_entry(
 class BcStatSensor(CoordinatorEntity, SensorEntity):
     """Generic stat sensor for Bambu Print Tracker."""
 
+    _attr_has_entity_name = True
+
     def __init__(
         self,
         coordinator: BambuPrintTrackerCoordinator,
         entry: ConfigEntry,
         serial: str,
         stat_key: str,
-        name: str,
         icon: str | None,
         state_class,
         unit: str | None,
@@ -93,7 +94,7 @@ class BcStatSensor(CoordinatorEntity, SensorEntity):
         super().__init__(coordinator)
         self._serial = serial
         self._stat_key = stat_key
-        self._attr_name = name
+        self._attr_translation_key = stat_key
         self._attr_unique_id = f"bc_{serial}_{stat_key}"
         self.entity_id = f"sensor.bc_{serial.lower()}_{stat_key}"
         self._attr_icon = icon
@@ -200,6 +201,8 @@ class BcStatSensor(CoordinatorEntity, SensorEntity):
 class BcMaintenanceSensor(CoordinatorEntity, SensorEntity):
     """Maintenance task sensor."""
 
+    _attr_has_entity_name = True
+
     def __init__(
         self,
         coordinator: BambuPrintTrackerCoordinator,
@@ -210,7 +213,7 @@ class BcMaintenanceSensor(CoordinatorEntity, SensorEntity):
         super().__init__(coordinator)
         self._serial = serial
         self._task = task
-        self._attr_name = f"Wartung: {task['name']}"
+        self._attr_translation_key = f"maint_{task['key']}"
         self._attr_unique_id = f"bc_{serial}_maint_{task['key']}"
         self.entity_id = f"sensor.bc_{serial.lower()}_maint_{task['key']}"
         self._attr_icon = "mdi:wrench"

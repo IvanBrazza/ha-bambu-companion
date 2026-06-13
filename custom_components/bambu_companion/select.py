@@ -12,8 +12,8 @@ from .coordinator import BambuPrintTrackerCoordinator
 from .entity_helper import device_info
 from .maintenance import get_applicable_tasks
 
-_ADD_NOZZLE_OPTION = "➕ Neue Düse hinzufügen"
-_DELETE_NOZZLE_OPTION = "🗑️ Aktive Düse löschen"
+_ADD_NOZZLE_OPTION = "__add_nozzle__"
+_DELETE_NOZZLE_OPTION = "__delete_nozzle__"
 
 
 async def async_setup_entry(
@@ -36,10 +36,10 @@ async def async_setup_entry(
 
     # Nozzle slot selects
     if features.get("dual_nozzle"):
-        entities.append(BcNozzleSelect(coordinator, entry, serial, "left", "Aktive Düse (Links)"))
-        entities.append(BcNozzleSelect(coordinator, entry, serial, "right", "Aktive Düse (Rechts)"))
+        entities.append(BcNozzleSelect(coordinator, entry, serial, "left"))
+        entities.append(BcNozzleSelect(coordinator, entry, serial, "right"))
     else:
-        entities.append(BcNozzleSelect(coordinator, entry, serial, "single", "Aktive Düse"))
+        entities.append(BcNozzleSelect(coordinator, entry, serial, "single"))
 
     if entities:
         async_add_entities(entities)
@@ -58,8 +58,8 @@ class BcMaintenanceTaskSelect(RestoreEntity, SelectEntity):
         self._coordinator = coordinator
         self._serial = serial
         self._tasks = tasks
-        self._attr_options = [t["name"] for t in tasks]
-        self._attr_current_option = tasks[0]["name"] if tasks else None
+        self._attr_options = [t["key"] for t in tasks]
+        self._attr_current_option = tasks[0]["key"] if tasks else None
         self._attr_has_entity_name = True
         self._attr_translation_key = "maintenance_task_select"
         self._attr_unique_id = f"bc_{serial}_select_maintenance_task"
@@ -84,18 +84,19 @@ class BcMaintenanceTaskSelect(RestoreEntity, SelectEntity):
 class BcNozzleSelect(SelectEntity):
     """Dropdown to pick the active physical nozzle slot (dynamically expandable)."""
 
+    _attr_has_entity_name = True
+
     def __init__(
         self,
         coordinator: BambuPrintTrackerCoordinator,
         entry: ConfigEntry,
         serial: str,
         position: str,
-        name: str,
     ) -> None:
         self._coordinator = coordinator
         self._serial = serial
         self._position = position
-        self._attr_name = name
+        self._attr_translation_key = f"nozzle_active_{position}"
         self._attr_unique_id = f"bc_{serial}_nozzle_select_{position}"
         self.entity_id = f"select.bc_{serial.lower()}_nozzle_{position}"
         self._attr_icon = "mdi:printer-3d-nozzle"

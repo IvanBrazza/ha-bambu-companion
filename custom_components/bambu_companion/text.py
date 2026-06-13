@@ -23,10 +23,10 @@ async def async_setup_entry(
     entities: list[BcNozzleLabelText] = []
 
     if features.get("dual_nozzle"):
-        entities.append(BcNozzleLabelText(coordinator, entry, serial, "left", "Düsenname (Links)"))
-        entities.append(BcNozzleLabelText(coordinator, entry, serial, "right", "Düsenname (Rechts)"))
+        entities.append(BcNozzleLabelText(coordinator, entry, serial, "left"))
+        entities.append(BcNozzleLabelText(coordinator, entry, serial, "right"))
     else:
-        entities.append(BcNozzleLabelText(coordinator, entry, serial, "single", "Düsenname"))
+        entities.append(BcNozzleLabelText(coordinator, entry, serial, "single"))
 
     if entities:
         async_add_entities(entities)
@@ -35,18 +35,19 @@ async def async_setup_entry(
 class BcNozzleLabelText(TextEntity):
     """Text entity to rename the currently active nozzle slot."""
 
+    _attr_has_entity_name = True
+
     def __init__(
         self,
         coordinator: BambuPrintTrackerCoordinator,
         entry: ConfigEntry,
         serial: str,
         position: str,
-        name: str,
     ) -> None:
         self._coordinator = coordinator
         self._serial = serial
         self._position = position
-        self._attr_name = name
+        self._attr_translation_key = f"nozzle_label_{position}"
         self._attr_unique_id = f"bc_{serial}_nozzle_label_{position}"
         self.entity_id = f"text.bc_{serial.lower()}_nozzle_label_{position}"
         self._attr_icon = "mdi:label-outline"

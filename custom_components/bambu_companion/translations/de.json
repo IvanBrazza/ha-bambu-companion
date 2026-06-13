@@ -347,14 +347,136 @@
         }
     },
     "entity": {
+        "sensor": {
+            "print_status": { "name": "Druckstatus" },
+            "print_progress": { "name": "Druckfortschritt" },
+            "total_prints": { "name": "Drucke gesamt", "unit_of_measurement": "Drucke" },
+            "successful_prints": { "name": "Erfolgreiche Drucke", "unit_of_measurement": "Drucke" },
+            "failed_prints": { "name": "Fehlgeschlagene Drucke", "unit_of_measurement": "Drucke" },
+            "total_print_time": { "name": "Druckzeit gesamt" },
+            "total_energy": { "name": "Energie gesamt" },
+            "total_filament": { "name": "Filament gesamt" },
+            "total_cost": { "name": "Kosten gesamt" },
+            "monthly_cost": { "name": "Kosten diesen Monat" },
+            "monthly_prints": { "name": "Drucke diesen Monat", "unit_of_measurement": "Drucke" },
+            "last_print_duration": { "name": "Dauer letzter Druck" },
+            "last_print_cost": { "name": "Kosten letzter Druck" },
+            "total_filament_cost": { "name": "Filamentkosten gesamt" },
+            "total_energy_cost": { "name": "Energiekosten gesamt" },
+            "nozzle_hours": { "name": "D\u00fcse Betriebsstunden" },
+            "left_nozzle_hours": { "name": "Linke D\u00fcse Betriebsstunden" },
+            "right_nozzle_hours": { "name": "Rechte D\u00fcse Betriebsstunden" },
+            "laser_hours": { "name": "Laser Betriebsstunden" },
+            "maint_nozzle_clean": { "name": "Wartung: Druckkopf D\u00fcse reinigen" },
+            "maint_nozzle_replace": { "name": "Wartung: Druckkopf D\u00fcse gewechselt (Stundenz\u00e4hler zur\u00fccksetzen)" },
+            "maint_left_nozzle_clean": { "name": "Wartung: Druckkopf Linke D\u00fcse reinigen" },
+            "maint_left_nozzle_replace": { "name": "Wartung: Druckkopf Linke D\u00fcse gewechselt (Stundenz\u00e4hler zur\u00fccksetzen)" },
+            "maint_right_nozzle_clean": { "name": "Wartung: Druckkopf Rechte D\u00fcse reinigen" },
+            "maint_right_nozzle_replace": { "name": "Wartung: Druckkopf Rechte D\u00fcse gewechselt (Stundenz\u00e4hler zur\u00fccksetzen)" },
+            "maint_filament_cutter": { "name": "Wartung: Druckkopf Schneidmesser pr\u00fcfen / wechseln" },
+            "maint_ptfe_tube": { "name": "Wartung: Druckkopf PTFE-Tube pr\u00fcfen / wechseln" },
+            "maint_heatbreak": { "name": "Wartung: Druckkopf Hotend / Heatbreak reinigen" },
+            "maint_lube_linear": { "name": "Wartung: Y/Z-Linearschienen reinigen & konservieren" },
+            "maint_lube_z": { "name": "Wartung: Z-Gewindespindeln schmieren" },
+            "maint_carbon_rods": { "name": "Wartung: Carbon-Stangen reinigen (IPA, kein \u00d6l!)" },
+            "maint_belt": { "name": "Wartung: Riemenspannung pr\u00fcfen (X & Y)" },
+            "maint_extruder_gear": { "name": "Wartung: Druckkopf Extruder-Zahnrad reinigen" },
+            "maint_toolhead_cable": { "name": "Wartung: Druckkopf Kabel pr\u00fcfen" },
+            "maint_clean_bed": { "name": "Wartung: Druckbett reinigen" },
+            "maint_fans_clean": { "name": "Wartung: Alle L\u00fcfter reinigen" },
+            "maint_hepa_filter": { "name": "Wartung: Kammer-HEPA-Filter wechseln" },
+            "maint_carbon_filter": { "name": "Wartung: Aktivkohle-Filter wechseln" },
+            "maint_ams_wiper": { "name": "Wartung: Purge Wiper reinigen" },
+            "maint_ams_gears": { "name": "Wartung: AMS Getriebe / Rollen reinigen" },
+            "maint_resonance_cal": { "name": "Wartung: Vibrationskompensation (Resonance)" },
+            "maint_flow_cal": { "name": "Wartung: Fluss-Kalibrierung" },
+            "maint_laser_lens": { "name": "Wartung: Laserkopf Linse & L\u00fcfter reinigen" },
+            "maint_laser_deep": { "name": "Wartung: Laserkopf Grundreinigung" },
+            "maint_laser_bed": { "name": "Wartung: Laserbett reinigen" },
+            "maint_laser_safety": { "name": "Wartung: Lasersicherheitsscheibe pr\u00fcfen" },
+            "maint_vortek_lube": { "name": "Wartung: Rack-F\u00fchrungen schmieren" },
+            "maint_vortek_wear": { "name": "Wartung: Hotend-Slots auf Verschlei\u00df pr\u00fcfen" }
+        },
         "select": {
             "maintenance_task_select": {
-                "name": "Wartungsaufgabe"
+                "name": "Wartungsaufgabe",
+                "state": {
+                    "nozzle_clean": "Druckkopf D\u00fcse reinigen",
+                    "nozzle_replace": "Druckkopf D\u00fcse gewechselt (Stundenz\u00e4hler zur\u00fccksetzen)",
+                    "left_nozzle_clean": "Druckkopf Linke D\u00fcse reinigen",
+                    "left_nozzle_replace": "Druckkopf Linke D\u00fcse gewechselt (Stundenz\u00e4hler zur\u00fccksetzen)",
+                    "right_nozzle_clean": "Druckkopf Rechte D\u00fcse reinigen",
+                    "right_nozzle_replace": "Druckkopf Rechte D\u00fcse gewechselt (Stundenz\u00e4hler zur\u00fccksetzen)",
+                    "filament_cutter": "Druckkopf Schneidmesser pr\u00fcfen / wechseln",
+                    "ptfe_tube": "Druckkopf PTFE-Tube pr\u00fcfen / wechseln",
+                    "heatbreak": "Druckkopf Hotend / Heatbreak reinigen",
+                    "lube_linear": "Y/Z-Linearschienen reinigen & konservieren",
+                    "lube_z": "Z-Gewindespindeln schmieren",
+                    "carbon_rods": "Carbon-Stangen reinigen (IPA, kein \u00d6l!)",
+                    "belt": "Riemenspannung pr\u00fcfen (X & Y)",
+                    "extruder_gear": "Druckkopf Extruder-Zahnrad reinigen",
+                    "toolhead_cable": "Druckkopf Kabel pr\u00fcfen",
+                    "clean_bed": "Druckbett reinigen",
+                    "fans_clean": "Alle L\u00fcfter reinigen",
+                    "hepa_filter": "Kammer-HEPA-Filter wechseln",
+                    "carbon_filter": "Aktivkohle-Filter wechseln",
+                    "ams_wiper": "Purge Wiper reinigen",
+                    "ams_gears": "AMS Getriebe / Rollen reinigen",
+                    "resonance_cal": "Vibrationskompensation (Resonance)",
+                    "flow_cal": "Fluss-Kalibrierung",
+                    "laser_lens": "Laserkopf Linse & L\u00fcfter reinigen",
+                    "laser_deep": "Laserkopf Grundreinigung",
+                    "laser_bed": "Laserbett reinigen",
+                    "laser_safety": "Lasersicherheitsscheibe pr\u00fcfen",
+                    "vortek_lube": "Rack-F\u00fchrungen schmieren",
+                    "vortek_wear": "Hotend-Slots auf Verschlei\u00df pr\u00fcfen"
+                }
+            },
+            "nozzle_active_single": {
+                "name": "Aktive D\u00fcse",
+                "state": {
+                    "__add_nozzle__": "\u2795 Neue D\u00fcse hinzuf\u00fcgen",
+                    "__delete_nozzle__": "\ud83d\uddd1\ufe0f Aktive D\u00fcse l\u00f6schen"
+                }
+            },
+            "nozzle_active_left": {
+                "name": "Aktive D\u00fcse (Links)",
+                "state": {
+                    "__add_nozzle__": "\u2795 Neue D\u00fcse hinzuf\u00fcgen",
+                    "__delete_nozzle__": "\ud83d\uddd1\ufe0f Aktive D\u00fcse l\u00f6schen"
+                }
+            },
+            "nozzle_active_right": {
+                "name": "Aktive D\u00fcse (Rechts)",
+                "state": {
+                    "__add_nozzle__": "\u2795 Neue D\u00fcse hinzuf\u00fcgen",
+                    "__delete_nozzle__": "\ud83d\uddd1\ufe0f Aktive D\u00fcse l\u00f6schen"
+                }
             }
         },
         "button": {
             "reset_selected_task": {
                 "name": "Wartung zur\u00fccksetzen"
+            },
+            "reset_active_nozzle_single": {
+                "name": "Aktive D\u00fcse zur\u00fccksetzen"
+            },
+            "reset_active_nozzle_left": {
+                "name": "Aktive Linke D\u00fcse zur\u00fccksetzen"
+            },
+            "reset_active_nozzle_right": {
+                "name": "Aktive Rechte D\u00fcse zur\u00fccksetzen"
+            }
+        },
+        "text": {
+            "nozzle_label_single": {
+                "name": "D\u00fcsenname"
+            },
+            "nozzle_label_left": {
+                "name": "D\u00fcsenname (Links)"
+            },
+            "nozzle_label_right": {
+                "name": "D\u00fcsenname (Rechts)"
             }
         }
     }
