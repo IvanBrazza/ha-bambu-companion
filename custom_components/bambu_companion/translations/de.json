@@ -291,7 +291,7 @@
             },
             "texts": {
                 "title": "Benachrichtigungstexte anpassen",
-                "description": "Passe Titel, Nachrichtentext und Schaltfl\u00e4chenbeschriftungen f\u00fcr jede Benachrichtigung an. Platzhalter: '{printer}', '{name}', '{progress}', '{remaining}', '{duration}', '{weight}', '{energy}', '{cost}', '{maintenance}', '{hours}', '{interval}'.",
+                "description": "Passe Titel, Nachrichtentext und Schaltflächenbeschriftungen für jede Benachrichtigung an. Platzhalter: '{printer}', '{name}', '{progress}', '{remaining}', '{duration}', '{weight}', '{energy}', '{cost}', '{maintenance}', '{hours}', '{interval}'.",
                 "data": {
                     "text_start_title": "Gestartet – Titel",
                     "text_start_msg": "Gestartet – Nachricht",
@@ -323,12 +323,13 @@
                 "description": "Verlaufsgröße und Druckzeit-Quelle für Bambu Companion konfigurieren.",
                 "data": {
                     "max_history": "Max. gespeicherte Drucke (Verlauf)",
-                    "import_total_hours": "Drucker-Betriebsstunden \u00fcbernehmen"
+                    "import_total_hours": "Drucker-Betriebsstunden übernehmen"
                 },
                 "data_description": {
-                    "max_history": "Maximale Anzahl von Druckauftr\u00e4gen, die im Verlauf gespeichert werden. 0 = unbegrenzt.",
-                    "import_total_hours": "Eingeschaltet (empfohlen): Der Sensor \"Druckzeit gesamt\" zeigt die vom Drucker intern gez\u00e4hlten Gesamtstunden \u2013 also die komplette Lebenszeit, auch vor dieser Installation.\nAusgeschaltet: Bambu Companion z\u00e4hlt die Druckzeit nur ab dem Zeitpunkt der Einrichtung selbst mit."
-                }            },
+                    "max_history": "Maximale Anzahl von Druckaufträgen, die im Verlauf gespeichert werden. 0 = unbegrenzt.",
+                    "import_total_hours": "Eingeschaltet (empfohlen): Der Sensor \"Druckzeit gesamt\" zeigt die vom Drucker intern gezählten Gesamtstunden – also die komplette Lebenszeit, auch vor dieser Installation.\nAusgeschaltet: Bambu Companion zählt die Druckzeit nur ab dem Zeitpunkt der Einrichtung selbst mit."
+                }
+            },
             "poweroff": {
                 "title": "Auto-Poweroff",
                 "description": "Schaltet die Steckdose des Druckers automatisch aus, wenn nach einem abgeschlossenen Druck für eine konfigurierbare Zeit kein neuer Auftrag gestartet wird. Hinweis: Für die Benachrichtigungsabfrage muss mindestens ein Mobilgerät konfiguriert sein. Ohne Ziel wird nicht gefragt, der Abschaltvorgang selbst läuft jedoch weiter.",
@@ -343,140 +344,241 @@
                     "auto_poweroff_switch": "Switch- oder Input-Boolean-Entity der smarten Steckdose, an der der Drucker angeschlossen ist.",
                     "auto_poweroff_delay_min": "Wie viele Minuten nach Druckende auf einen neuen Auftrag gewartet wird, bevor der Drucker ausgeschaltet wird. Standard: 60.",
                     "auto_poweroff_dry_mode": "'Fragen': Push-Benachrichtigung mit Auswahl senden. 'Immer ausschalten': Steckdose ohne Rückfrage abschalten. 'Trocknung abwarten': Drucker bleibt an, solange die AMS noch trocknet."
-                }            }
+                }
+            }
         }
     },
     "entity": {
         "sensor": {
-            "print_status": { "name": "Druckstatus" },
-            "print_progress": { "name": "Druckfortschritt" },
-            "total_prints": { "name": "Drucke gesamt", "unit_of_measurement": "Drucke" },
-            "successful_prints": { "name": "Erfolgreiche Drucke", "unit_of_measurement": "Drucke" },
-            "failed_prints": { "name": "Fehlgeschlagene Drucke", "unit_of_measurement": "Drucke" },
-            "total_print_time": { "name": "Druckzeit gesamt" },
-            "total_energy": { "name": "Energie gesamt" },
-            "total_filament": { "name": "Filament gesamt" },
-            "total_cost": { "name": "Kosten gesamt" },
-            "monthly_cost": { "name": "Kosten diesen Monat" },
-            "monthly_prints": { "name": "Drucke diesen Monat", "unit_of_measurement": "Drucke" },
-            "last_print_duration": { "name": "Dauer letzter Druck" },
-            "last_print_cost": { "name": "Kosten letzter Druck" },
-            "total_filament_cost": { "name": "Filamentkosten gesamt" },
-            "total_energy_cost": { "name": "Energiekosten gesamt" },
-            "nozzle_hours": { "name": "D\u00fcse Betriebsstunden" },
-            "left_nozzle_hours": { "name": "Linke D\u00fcse Betriebsstunden" },
-            "right_nozzle_hours": { "name": "Rechte D\u00fcse Betriebsstunden" },
-            "laser_hours": { "name": "Laser Betriebsstunden" },
-            "maint_nozzle_clean": { "name": "Wartung: Druckkopf D\u00fcse reinigen" },
-            "maint_nozzle_replace": { "name": "Wartung: Druckkopf D\u00fcse gewechselt (Stundenz\u00e4hler zur\u00fccksetzen)" },
-            "maint_left_nozzle_clean": { "name": "Wartung: Druckkopf Linke D\u00fcse reinigen" },
-            "maint_left_nozzle_replace": { "name": "Wartung: Druckkopf Linke D\u00fcse gewechselt (Stundenz\u00e4hler zur\u00fccksetzen)" },
-            "maint_right_nozzle_clean": { "name": "Wartung: Druckkopf Rechte D\u00fcse reinigen" },
-            "maint_right_nozzle_replace": { "name": "Wartung: Druckkopf Rechte D\u00fcse gewechselt (Stundenz\u00e4hler zur\u00fccksetzen)" },
-            "maint_filament_cutter": { "name": "Wartung: Druckkopf Schneidmesser pr\u00fcfen / wechseln" },
-            "maint_ptfe_tube": { "name": "Wartung: Druckkopf PTFE-Tube pr\u00fcfen / wechseln" },
-            "maint_heatbreak": { "name": "Wartung: Druckkopf Hotend / Heatbreak reinigen" },
-            "maint_lube_linear": { "name": "Wartung: Y/Z-Linearschienen reinigen & konservieren" },
-            "maint_lube_z": { "name": "Wartung: Z-Gewindespindeln schmieren" },
-            "maint_carbon_rods": { "name": "Wartung: Carbon-Stangen reinigen (IPA, kein \u00d6l!)" },
-            "maint_belt": { "name": "Wartung: Riemenspannung pr\u00fcfen (X & Y)" },
-            "maint_extruder_gear": { "name": "Wartung: Druckkopf Extruder-Zahnrad reinigen" },
-            "maint_toolhead_cable": { "name": "Wartung: Druckkopf Kabel pr\u00fcfen" },
-            "maint_clean_bed": { "name": "Wartung: Druckbett reinigen" },
-            "maint_fans_clean": { "name": "Wartung: Alle L\u00fcfter reinigen" },
-            "maint_hepa_filter": { "name": "Wartung: Kammer-HEPA-Filter wechseln" },
-            "maint_carbon_filter": { "name": "Wartung: Aktivkohle-Filter wechseln" },
-            "maint_ams_wiper": { "name": "Wartung: Purge Wiper reinigen" },
-            "maint_ams_gears": { "name": "Wartung: AMS Getriebe / Rollen reinigen" },
-            "maint_resonance_cal": { "name": "Wartung: Vibrationskompensation (Resonance)" },
-            "maint_flow_cal": { "name": "Wartung: Fluss-Kalibrierung" },
-            "maint_laser_lens": { "name": "Wartung: Laserkopf Linse & L\u00fcfter reinigen" },
-            "maint_laser_deep": { "name": "Wartung: Laserkopf Grundreinigung" },
-            "maint_laser_bed": { "name": "Wartung: Laserbett reinigen" },
-            "maint_laser_safety": { "name": "Wartung: Lasersicherheitsscheibe pr\u00fcfen" },
-            "maint_vortek_lube": { "name": "Wartung: Rack-F\u00fchrungen schmieren" },
-            "maint_vortek_wear": { "name": "Wartung: Hotend-Slots auf Verschlei\u00df pr\u00fcfen" }
+            "print_status": {
+                "name": "Druckstatus"
+            },
+            "print_progress": {
+                "name": "Druckfortschritt"
+            },
+            "total_prints": {
+                "name": "Drucke gesamt",
+                "unit_of_measurement": "Drucke"
+            },
+            "successful_prints": {
+                "name": "Erfolgreiche Drucke",
+                "unit_of_measurement": "Drucke"
+            },
+            "failed_prints": {
+                "name": "Fehlgeschlagene Drucke",
+                "unit_of_measurement": "Drucke"
+            },
+            "total_print_time": {
+                "name": "Druckzeit gesamt"
+            },
+            "total_energy": {
+                "name": "Energie gesamt"
+            },
+            "total_filament": {
+                "name": "Filament gesamt"
+            },
+            "total_cost": {
+                "name": "Kosten gesamt"
+            },
+            "monthly_cost": {
+                "name": "Kosten diesen Monat"
+            },
+            "monthly_prints": {
+                "name": "Drucke diesen Monat",
+                "unit_of_measurement": "Drucke"
+            },
+            "last_print_duration": {
+                "name": "Dauer letzter Druck"
+            },
+            "last_print_cost": {
+                "name": "Kosten letzter Druck"
+            },
+            "total_filament_cost": {
+                "name": "Filamentkosten gesamt"
+            },
+            "total_energy_cost": {
+                "name": "Energiekosten gesamt"
+            },
+            "nozzle_hours": {
+                "name": "Düse Betriebsstunden"
+            },
+            "left_nozzle_hours": {
+                "name": "Linke Düse Betriebsstunden"
+            },
+            "right_nozzle_hours": {
+                "name": "Rechte Düse Betriebsstunden"
+            },
+            "laser_hours": {
+                "name": "Laser Betriebsstunden"
+            },
+            "maint_nozzle_clean": {
+                "name": "Wartung: Druckkopf Düse reinigen"
+            },
+            "maint_nozzle_replace": {
+                "name": "Wartung: Druckkopf Düse gewechselt (Stundenzähler zurücksetzen)"
+            },
+            "maint_left_nozzle_clean": {
+                "name": "Wartung: Druckkopf Linke Düse reinigen"
+            },
+            "maint_left_nozzle_replace": {
+                "name": "Wartung: Druckkopf Linke Düse gewechselt (Stundenzähler zurücksetzen)"
+            },
+            "maint_right_nozzle_clean": {
+                "name": "Wartung: Druckkopf Rechte Düse reinigen"
+            },
+            "maint_right_nozzle_replace": {
+                "name": "Wartung: Druckkopf Rechte Düse gewechselt (Stundenzähler zurücksetzen)"
+            },
+            "maint_filament_cutter": {
+                "name": "Wartung: Druckkopf Schneidmesser prüfen / wechseln"
+            },
+            "maint_ptfe_tube": {
+                "name": "Wartung: Druckkopf PTFE-Tube prüfen / wechseln"
+            },
+            "maint_heatbreak": {
+                "name": "Wartung: Druckkopf Hotend / Heatbreak reinigen"
+            },
+            "maint_lube_linear": {
+                "name": "Wartung: Y/Z-Linearschienen reinigen & konservieren"
+            },
+            "maint_lube_z": {
+                "name": "Wartung: Z-Gewindespindeln schmieren"
+            },
+            "maint_carbon_rods": {
+                "name": "Wartung: Carbon-Stangen reinigen (IPA, kein Öl!)"
+            },
+            "maint_belt": {
+                "name": "Wartung: Riemenspannung prüfen (X & Y)"
+            },
+            "maint_extruder_gear": {
+                "name": "Wartung: Druckkopf Extruder-Zahnrad reinigen"
+            },
+            "maint_toolhead_cable": {
+                "name": "Wartung: Druckkopf Kabel prüfen"
+            },
+            "maint_clean_bed": {
+                "name": "Wartung: Druckbett reinigen"
+            },
+            "maint_fans_clean": {
+                "name": "Wartung: Alle Lüfter reinigen"
+            },
+            "maint_hepa_filter": {
+                "name": "Wartung: Kammer-HEPA-Filter wechseln"
+            },
+            "maint_carbon_filter": {
+                "name": "Wartung: Aktivkohle-Filter wechseln"
+            },
+            "maint_ams_wiper": {
+                "name": "Wartung: Purge Wiper reinigen"
+            },
+            "maint_ams_gears": {
+                "name": "Wartung: AMS Getriebe / Rollen reinigen"
+            },
+            "maint_resonance_cal": {
+                "name": "Wartung: Vibrationskompensation (Resonance)"
+            },
+            "maint_flow_cal": {
+                "name": "Wartung: Fluss-Kalibrierung"
+            },
+            "maint_laser_lens": {
+                "name": "Wartung: Laserkopf Linse & Lüfter reinigen"
+            },
+            "maint_laser_deep": {
+                "name": "Wartung: Laserkopf Grundreinigung"
+            },
+            "maint_laser_bed": {
+                "name": "Wartung: Laserbett reinigen"
+            },
+            "maint_laser_safety": {
+                "name": "Wartung: Lasersicherheitsscheibe prüfen"
+            },
+            "maint_vortek_lube": {
+                "name": "Wartung: Rack-Führungen schmieren"
+            },
+            "maint_vortek_wear": {
+                "name": "Wartung: Hotend-Slots auf Verschleiß prüfen"
+            }
         },
         "select": {
             "maintenance_task_select": {
                 "name": "Wartungsaufgabe",
                 "state": {
-                    "nozzle_clean": "Druckkopf D\u00fcse reinigen",
-                    "nozzle_replace": "Druckkopf D\u00fcse gewechselt (Stundenz\u00e4hler zur\u00fccksetzen)",
-                    "left_nozzle_clean": "Druckkopf Linke D\u00fcse reinigen",
-                    "left_nozzle_replace": "Druckkopf Linke D\u00fcse gewechselt (Stundenz\u00e4hler zur\u00fccksetzen)",
-                    "right_nozzle_clean": "Druckkopf Rechte D\u00fcse reinigen",
-                    "right_nozzle_replace": "Druckkopf Rechte D\u00fcse gewechselt (Stundenz\u00e4hler zur\u00fccksetzen)",
-                    "filament_cutter": "Druckkopf Schneidmesser pr\u00fcfen / wechseln",
-                    "ptfe_tube": "Druckkopf PTFE-Tube pr\u00fcfen / wechseln",
+                    "nozzle_clean": "Druckkopf Düse reinigen",
+                    "nozzle_replace": "Druckkopf Düse gewechselt (Stundenzähler zurücksetzen)",
+                    "left_nozzle_clean": "Druckkopf Linke Düse reinigen",
+                    "left_nozzle_replace": "Druckkopf Linke Düse gewechselt (Stundenzähler zurücksetzen)",
+                    "right_nozzle_clean": "Druckkopf Rechte Düse reinigen",
+                    "right_nozzle_replace": "Druckkopf Rechte Düse gewechselt (Stundenzähler zurücksetzen)",
+                    "filament_cutter": "Druckkopf Schneidmesser prüfen / wechseln",
+                    "ptfe_tube": "Druckkopf PTFE-Tube prüfen / wechseln",
                     "heatbreak": "Druckkopf Hotend / Heatbreak reinigen",
                     "lube_linear": "Y/Z-Linearschienen reinigen & konservieren",
                     "lube_z": "Z-Gewindespindeln schmieren",
-                    "carbon_rods": "Carbon-Stangen reinigen (IPA, kein \u00d6l!)",
-                    "belt": "Riemenspannung pr\u00fcfen (X & Y)",
+                    "carbon_rods": "Carbon-Stangen reinigen (IPA, kein Öl!)",
+                    "belt": "Riemenspannung prüfen (X & Y)",
                     "extruder_gear": "Druckkopf Extruder-Zahnrad reinigen",
-                    "toolhead_cable": "Druckkopf Kabel pr\u00fcfen",
+                    "toolhead_cable": "Druckkopf Kabel prüfen",
                     "clean_bed": "Druckbett reinigen",
-                    "fans_clean": "Alle L\u00fcfter reinigen",
+                    "fans_clean": "Alle Lüfter reinigen",
                     "hepa_filter": "Kammer-HEPA-Filter wechseln",
                     "carbon_filter": "Aktivkohle-Filter wechseln",
                     "ams_wiper": "Purge Wiper reinigen",
                     "ams_gears": "AMS Getriebe / Rollen reinigen",
                     "resonance_cal": "Vibrationskompensation (Resonance)",
                     "flow_cal": "Fluss-Kalibrierung",
-                    "laser_lens": "Laserkopf Linse & L\u00fcfter reinigen",
+                    "laser_lens": "Laserkopf Linse & Lüfter reinigen",
                     "laser_deep": "Laserkopf Grundreinigung",
                     "laser_bed": "Laserbett reinigen",
-                    "laser_safety": "Lasersicherheitsscheibe pr\u00fcfen",
-                    "vortek_lube": "Rack-F\u00fchrungen schmieren",
-                    "vortek_wear": "Hotend-Slots auf Verschlei\u00df pr\u00fcfen"
+                    "laser_safety": "Lasersicherheitsscheibe prüfen",
+                    "vortek_lube": "Rack-Führungen schmieren",
+                    "vortek_wear": "Hotend-Slots auf Verschleiß prüfen"
                 }
             },
             "nozzle_active_single": {
-                "name": "Aktive D\u00fcse",
+                "name": "Aktive Düse",
                 "state": {
-                    "__add_nozzle__": "\u2795 Neue D\u00fcse hinzuf\u00fcgen",
-                    "__delete_nozzle__": "\ud83d\uddd1\ufe0f Aktive D\u00fcse l\u00f6schen"
+                    "__add_nozzle__": "➕ Neue Düse hinzufügen",
+                    "__delete_nozzle__": "🗑️ Aktive Düse löschen"
                 }
             },
             "nozzle_active_left": {
-                "name": "Aktive D\u00fcse (Links)",
+                "name": "Aktive Düse (Links)",
                 "state": {
-                    "__add_nozzle__": "\u2795 Neue D\u00fcse hinzuf\u00fcgen",
-                    "__delete_nozzle__": "\ud83d\uddd1\ufe0f Aktive D\u00fcse l\u00f6schen"
+                    "__add_nozzle__": "➕ Neue Düse hinzufügen",
+                    "__delete_nozzle__": "🗑️ Aktive Düse löschen"
                 }
             },
             "nozzle_active_right": {
-                "name": "Aktive D\u00fcse (Rechts)",
+                "name": "Aktive Düse (Rechts)",
                 "state": {
-                    "__add_nozzle__": "\u2795 Neue D\u00fcse hinzuf\u00fcgen",
-                    "__delete_nozzle__": "\ud83d\uddd1\ufe0f Aktive D\u00fcse l\u00f6schen"
+                    "__add_nozzle__": "➕ Neue Düse hinzufügen",
+                    "__delete_nozzle__": "🗑️ Aktive Düse löschen"
                 }
             }
         },
         "button": {
             "reset_selected_task": {
-                "name": "Wartung zur\u00fccksetzen"
+                "name": "Wartung zurücksetzen"
             },
             "reset_active_nozzle_single": {
-                "name": "Aktive D\u00fcse zur\u00fccksetzen"
+                "name": "Aktive Düse zurücksetzen"
             },
             "reset_active_nozzle_left": {
-                "name": "Aktive Linke D\u00fcse zur\u00fccksetzen"
+                "name": "Aktive Linke Düse zurücksetzen"
             },
             "reset_active_nozzle_right": {
-                "name": "Aktive Rechte D\u00fcse zur\u00fccksetzen"
+                "name": "Aktive Rechte Düse zurücksetzen"
             }
         },
         "text": {
             "nozzle_label_single": {
-                "name": "D\u00fcsenname"
+                "name": "Düsenname"
             },
             "nozzle_label_left": {
-                "name": "D\u00fcsenname (Links)"
+                "name": "Düsenname (Links)"
             },
             "nozzle_label_right": {
-                "name": "D\u00fcsenname (Rechts)"
+                "name": "Düsenname (Rechts)"
             }
         }
     }
